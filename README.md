@@ -41,9 +41,7 @@ the installer backs up existing targets as `*.bak.<timestamp>` before replacing 
 after installing these dotfiles, set/configure the matching themes in KDE Plasma settings:
 
 - **color scheme:** tokyo night / tokyo night storm (included in `plasma/color-schemes/`)
-- **icons:** papirus dark (and apply teal folders for a closer match)
-  - install `papirus-icon-theme` (and `papirus-folders` if available)
-  - example: `papirus-folders -C teal --theme Papirus-Dark -o` and `papirus-folders -C teal --theme Papirus -o`
+- **icons:** papirus dark (installer applies teal folders via `papirus-folders` when available)
 - **cursor:** simp1e tokyo night storm (package name may vary by repo/AUR)
 - **gtk theme:** tokyo night GTK theme (variant/package may vary)
 - **wallpapers:** included in `wallpapers/` (installer can copy to `~/Pictures/Wallpapers`)

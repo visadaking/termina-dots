@@ -94,19 +94,19 @@ say
 say "== Package install (best effort) =="
 case "$PM" in
   pacman)
-    run_as_root pacman -S --needed --noconfirm git kitty ghostty btop fastfetch starship mangohud papirus-icon-theme kvantum qbittorrent brave-browser librewolf || warn "some packages failed to install (AUR/external repos may be needed)"
+    run_as_root pacman -S --needed --noconfirm git kitty ghostty btop fastfetch starship mangohud papirus-icon-theme papirus-folders kvantum qbittorrent brave-browser librewolf || warn "some packages failed to install (AUR/external repos may be needed)"
     ;;
   apt)
     run_as_root apt-get update || warn "apt-get update failed"
-    run_as_root apt-get install -y git kitty btop fastfetch mangohud qbittorrent papirus-icon-theme || warn "some packages failed to install"
+    run_as_root apt-get install -y git kitty btop fastfetch mangohud qbittorrent papirus-icon-theme papirus-folders || warn "some packages failed to install"
     say "  note: starship/ghostty/brave/librewolf may require external repos or manual install on Debian/Ubuntu"
     ;;
   dnf)
-    run_as_root dnf install -y git kitty btop fastfetch starship mangohud papirus-icon-theme qbittorrent || warn "some packages failed to install"
+    run_as_root dnf install -y git kitty btop fastfetch starship mangohud papirus-icon-theme papirus-folders qbittorrent || warn "some packages failed to install"
     say "  note: ghostty/brave/librewolf may require COPR/external repos on Fedora"
     ;;
   zypper)
-    run_as_root zypper --non-interactive install git kitty btop fastfetch starship mangohud papirus-icon-theme qbittorrent || warn "some packages failed to install"
+    run_as_root zypper --non-interactive install git kitty btop fastfetch starship mangohud papirus-icon-theme papirus-folders qbittorrent || warn "some packages failed to install"
     say "  note: ghostty/brave/librewolf may require external repos on openSUSE"
     ;;
   apk)
@@ -220,6 +220,12 @@ if [ -z "$lw_profile" ]; then
   mkdir -p -- "$lw_profile"
 fi
 install_path "$SCRIPT_DIR/config/librewolf/user.js" "$lw_profile/user.js"
+
+if have papirus-folders; then
+  say "== Applying Papirus teal folders =="
+  papirus-folders -C teal --theme Papirus-Dark -o || warn "failed to apply Papirus-Dark teal folders"
+  papirus-folders -C teal --theme Papirus -o || warn "failed to apply Papirus teal folders"
+fi
 
 say
 say "Done. Backups (*.bak.*) were created before replacements where needed."
