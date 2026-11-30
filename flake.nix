@@ -1,5 +1,5 @@
 {
-  description = "termina dotfiles (KDE Plasma only) - portable configs + Home Manager module";
+  description = "termina dotfiles - portable configs + Home Manager module";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -20,7 +20,7 @@
         in
         {
           options.terminaDots.kdePlasma = {
-            enable = lib.mkEnableOption "termina KDE Plasma-focused dotfiles";
+            enable = lib.mkEnableOption "termina dotfiles";
 
             kitty.enable = lib.mkOption { type = lib.types.bool; default = true; description = "Install Kitty config."; };
             ghostty.enable = lib.mkOption { type = lib.types.bool; default = true; description = "Install Ghostty config."; };
@@ -32,10 +32,12 @@
             plasmaColorSchemes.enable = lib.mkOption { type = lib.types.bool; default = true; description = "Install Plasma color schemes."; };
             wallpapers.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install wallpapers to ~/Pictures/Wallpapers."; };
             liveWallpapers.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install live wallpapers to ~/Videos/Live Wallpapers."; };
-            qbittorrent.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install qBittorrent base config and search plugins (writable, secrets merged from local file)."; };
-            vesktop.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install Vesktop settings/quick CSS (may overwrite existing settings)."; };
-            vesktop.desktopEntry.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install Vesktop desktop entry with Papirus icon fix."; };
-            sable.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install Sable theme (termina-tokyo-night)."; };
+            qbittorrent.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install qBittorrent base config and search plugins."; };
+            vesktop.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install Vesktop settings/quick CSS."; };
+            vesktop.desktopEntry.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install Vesktop desktop entry."; };
+            sable.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install Sable theme."; };
+            brave.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install Brave managed policy reference file."; };
+            librewolf.enable = lib.mkOption { type = lib.types.bool; default = false; description = "Install LibreWolf user.js and policies reference files."; };
           };
 
           config = lib.mkIf cfg.enable {
@@ -61,6 +63,13 @@
                 "vesktop/settings/quickCss.css".source = src + "/config/vesktop/settings/quickCss.css";
                 "vesktop/settings/settings.json".source = src + "/config/vesktop/settings/settings.json";
               })
+              (lib.mkIf cfg.brave.enable {
+                "brave/policies/termina.json".source = src + "/config/brave/policies/termina.json";
+              })
+              (lib.mkIf cfg.librewolf.enable {
+                "librewolf/user.js".source = src + "/config/librewolf/user.js";
+                "librewolf/policies.json".source = src + "/config/librewolf/policies.json";
+              })
             ];
 
             xdg.dataFile = lib.mkMerge [
@@ -79,13 +88,11 @@
                 "Pictures/Wallpapers/overcast-suburban-powerlines-wallhaven-d889yo.jpg".source = src + "/wallpapers/overcast-suburban-powerlines-wallhaven-d889yo.jpg";
                 "Pictures/Wallpapers/fastfetch-logo.jpg".source = src + "/wallpapers/fastfetch-logo.jpg";
               })
-
               (lib.mkIf cfg.liveWallpapers.enable {
                 "Videos/Live Wallpapers/default.mp4".source = src + "/assets/live-wallpapers/default.mp4";
               })
-
               (lib.mkIf cfg.sable.enable {
-                "sable-themes/termina-tokyo-night.sable.css".source = src + "/assets/sable/termina-tokyo-night.sable.css";
+                ".local/share/sable-themes/termina-tokyo-night.sable.css".source = src + "/assets/sable/termina-tokyo-night.sable.css";
               })
             ];
 
@@ -96,11 +103,9 @@
                 conf="$qb_dir/qBittorrent.conf"
                 secrets="${config.home.homeDirectory}/Projects/termina-dots/secrets/qBittorrent.secrets.conf"
                 $DRY_RUN_CMD mkdir -p "$engines_dir"
-
                 if [ ! -e "$conf" ]; then
                   $DRY_RUN_CMD install -m 600 ${src + "/config/qBittorrent/qBittorrent.conf"} "$conf"
                 fi
-
                 if [ -f "$secrets" ]; then
                   ${pkgs.python3}/bin/python3 - "$conf" "$secrets" <<'PY'
 import re, sys
@@ -138,7 +143,6 @@ for sec, key, full_line in pending:
 conf_path.write_text(conf)
 PY
                 fi
-
                 $DRY_RUN_CMD chmod -R u+w "$engines_dir" 2>/dev/null || true
                 $DRY_RUN_CMD cp -r ${src + "/config/qBittorrent/nova3/engines"}/. "$engines_dir"/
                 $DRY_RUN_CMD chmod -R u+w "$engines_dir"
