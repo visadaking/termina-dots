@@ -2,25 +2,29 @@
 Title=Throughput
 chartFace=org.kde.ksysguard.linechart
 
-[Face-340000000000001][Sensors]
-highPrioritySensorIds=["network/all/download","network/all/upload"]
-
 [Face-340000000000001][SensorColors]
 network/all/download=158,206,106
 network/all/upload=247,118,142
 
+[Face-340000000000001][Sensors]
+highPrioritySensorIds=["network/all/download","network/all/upload"]
+
 [Face-340000000000001][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=30
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [Face-340000000000002][Appearance]
 Title=Transfer
 chartFace=org.kde.ksysguard.textonly
+
+[Face-340000000000002][SensorColors]
+network/all/totalDownload=75,141,139
+network/all/totalUpload=141,75,77
 
 [Face-340000000000002][Sensors]
 highPrioritySensorIds=["network/all/totalDownload","network/all/totalUpload"]
@@ -29,42 +33,50 @@ highPrioritySensorIds=["network/all/totalDownload","network/all/totalUpload"]
 Title=Download per interface
 chartFace=org.kde.ksysguard.linechart
 
+[Face-340000000000003][SensorColors]
+network/eno1/download=75,141,139
+
 [Face-340000000000003][Sensors]
 highPrioritySensorIds=["network/(?!all).*/download"]
 
 [Face-340000000000003][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=30
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [Face-340000000000004][Appearance]
 Title=Upload per interface
 chartFace=org.kde.ksysguard.linechart
 
+[Face-340000000000004][SensorColors]
+network/eno1/upload=75,141,139
+
 [Face-340000000000004][Sensors]
 highPrioritySensorIds=["network/(?!all).*/upload"]
 
 [Face-340000000000004][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=30
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [page]
 Title=Network
+actionsFace=
 icon=network-wired
 loadType=
 margin=2
 version=1
 
 [page][row-0]
+Title=
 heightMode=balanced
 isTitle=false
 name=row-0
@@ -90,6 +102,7 @@ isSeparator=false
 name=section-0
 
 [page][row-1]
+Title=
 heightMode=balanced
 isTitle=false
 name=row-1

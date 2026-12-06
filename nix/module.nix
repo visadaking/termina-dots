@@ -101,7 +101,10 @@ in
 
   config = lib.mkIf cfg.enable {
     xdg.configFile = lib.mkMerge [
-      (lib.mkIf cfg.kitty.enable { "kitty/kitty.conf".source = src + "/config/kitty/kitty.conf"; })
+      (lib.mkIf cfg.kitty.enable {
+        "kitty/kitty.conf".source = src + "/config/kitty/kitty.conf";
+        "kitty/themes/noctalia.conf".source = src + "/config/kitty/themes/noctalia.conf";
+      })
       (lib.mkIf cfg.ghostty.enable { "ghostty/config".source = src + "/config/ghostty/config"; })
       (lib.mkIf cfg.btop.enable {
         "btop/btop.conf".source = src + "/config/btop/btop.conf";

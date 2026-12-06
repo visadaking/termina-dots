@@ -5,7 +5,7 @@ my dotfiles, otherwise idk what else to say go read.
 ## in here
 
 - **terminal / shell / CLI**
-  - `config/kitty/kitty.conf`
+  - `config/kitty/kitty.conf` + `config/kitty/themes/noctalia.conf`
   - `config/ghostty/config`
   - `config/starship/starship.toml`
   - `config/fastfetch/config.jsonc`

@@ -2,26 +2,34 @@
 Title=Physical memory
 chartFace=org.kde.ksysguard.linechart
 
+[Face-320000000000001][SensorColors]
+memory/physical/cache=122,162,247
+memory/physical/used=187,154,247
+
 [Face-320000000000001][Sensors]
 highPrioritySensorIds=["memory/physical/used","memory/physical/cache"]
 totalSensors=["memory/physical/total"]
 
-[Face-320000000000001][SensorColors]
-memory/physical/used=187,154,247
-memory/physical/cache=122,162,247
-
 [Face-320000000000001][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=30
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [Face-320000000000002][Appearance]
 Title=Details
 chartFace=org.kde.ksysguard.textonly
+
+[Face-320000000000002][SensorColors]
+memory/physical/application=141,75,77
+memory/physical/buffer=77,141,75
+memory/physical/cache=141,139,75
+memory/physical/free=139,75,141
+memory/physical/total=75,77,141
+memory/physical/used=75,141,139
 
 [Face-320000000000002][Sensors]
 highPrioritySensorIds=["memory/physical/used","memory/physical/total","memory/physical/free","memory/physical/application","memory/physical/cache","memory/physical/buffer"]
@@ -30,14 +38,14 @@ highPrioritySensorIds=["memory/physical/used","memory/physical/total","memory/ph
 Title=Composition
 chartFace=org.kde.ksysguard.horizontalbars
 
-[Face-320000000000003][Sensors]
-highPrioritySensorIds=["memory/physical/application","memory/physical/cache","memory/physical/buffer","memory/physical/free"]
-
 [Face-320000000000003][SensorColors]
 memory/physical/application=187,154,247
-memory/physical/cache=122,162,247
 memory/physical/buffer=125,207,255
+memory/physical/cache=122,162,247
 memory/physical/free=158,206,106
+
+[Face-320000000000003][Sensors]
+highPrioritySensorIds=["memory/physical/application","memory/physical/cache","memory/physical/buffer","memory/physical/free"]
 
 [Face-320000000000003][org.kde.ksysguard.horizontalbars][General]
 rangeAuto=true
@@ -46,31 +54,38 @@ rangeAuto=true
 Title=Swap
 chartFace=org.kde.ksysguard.linechart
 
+[Face-320000000000004][SensorColors]
+memory/swap/used=255,158,100
+
 [Face-320000000000004][Sensors]
 highPrioritySensorIds=["memory/swap/used"]
 totalSensors=["memory/swap/total"]
 
-[Face-320000000000004][SensorColors]
-memory/swap/used=255,158,100
-
 [Face-320000000000004][org.kde.ksysguard.linechart][General]
-showLegend=false
+historyAmount=120
 lineChartFillOpacity=30
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=false
+showYAxisLabels=true
 
 [Face-320000000000005][Appearance]
 Title=Swap details
 chartFace=org.kde.ksysguard.textonly
+
+[Face-320000000000005][SensorColors]
+memory/swap/free=141,75,77
+memory/swap/total=106,75,141
+memory/swap/used=75,141,139
+memory/swap/usedPercent=110,141,75
 
 [Face-320000000000005][Sensors]
 highPrioritySensorIds=["memory/swap/used","memory/swap/total","memory/swap/free","memory/swap/usedPercent"]
 
 [page]
 Title=Memory
+actionsFace=
 icon=memory
 loadType=
 margin=2

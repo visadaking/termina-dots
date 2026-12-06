@@ -2,18 +2,30 @@
 Title=Space used
 chartFace=org.kde.ksysguard.horizontalbars
 
+[Face-330000000000001][SensorColors]
+disk/0f2b98a9-d936-49f5-9a98-d6075d8921bb/usedPercent=141,75,77
+disk/e599e845-a396-4bbe-a7ab-a505d8fc0ea0/usedPercent=75,141,139
+
 [Face-330000000000001][Sensors]
 highPrioritySensorIds=["disk/(?!all).*/usedPercent"]
 
 [Face-330000000000001][org.kde.ksysguard.horizontalbars][General]
+rangeAuto=false
 rangeFrom=0
 rangeTo=100
 rangeToUnit=1002
-rangeAuto=false
 
 [Face-330000000000002][Appearance]
 Title=Details
 chartFace=org.kde.ksysguard.textonly
+
+[Face-330000000000002][SensorColors]
+disk/all/free=139,75,141
+disk/all/read=141,139,75
+disk/all/total=75,77,141
+disk/all/used=75,141,139
+disk/all/usedPercent=141,75,77
+disk/all/write=77,141,75
 
 [Face-330000000000002][Sensors]
 highPrioritySensorIds=["disk/all/used","disk/all/total","disk/all/free","disk/all/usedPercent","disk/all/read","disk/all/write"]
@@ -22,56 +34,69 @@ highPrioritySensorIds=["disk/all/used","disk/all/total","disk/all/free","disk/al
 Title=Total throughput
 chartFace=org.kde.ksysguard.linechart
 
-[Face-330000000000003][Sensors]
-highPrioritySensorIds=["disk/all/read","disk/all/write"]
-
 [Face-330000000000003][SensorColors]
 disk/all/read=125,207,255
 disk/all/write=255,158,100
 
+[Face-330000000000003][Sensors]
+highPrioritySensorIds=["disk/all/read","disk/all/write"]
+
 [Face-330000000000003][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=30
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [Face-330000000000004][Appearance]
 Title=Drive temperature
 chartFace=org.kde.ksysguard.linechart
 
+[Face-330000000000004][SensorColors]
+lmsensors/nvme-pci-0400/temp1=75,141,139
+lmsensors/nvme-pci-0400/temp3=141,75,77
+lmsensors/nvme-pci-0e00/temp1=106,75,141
+lmsensors/nvme-pci-0e00/temp3=110,141,75
+
 [Face-330000000000004][Sensors]
 highPrioritySensorIds=["lmsensors/nvme.*/temp[13]"]
 
 [Face-330000000000004][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=25
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [Face-330000000000005][Appearance]
 Title=Per-drive activity
 chartFace=org.kde.ksysguard.linechart
 
+[Face-330000000000005][SensorColors]
+disk/nvme0n1/read=75,141,139
+disk/nvme0n1/write=106,75,141
+disk/nvme1n1/read=141,75,77
+disk/nvme1n1/write=110,141,75
+
 [Face-330000000000005][Sensors]
 highPrioritySensorIds=["disk/nvme[0-9]+n[0-9]+/(read|write)"]
 
 [Face-330000000000005][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=25
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [page]
 Title=Disks
+actionsFace=
 icon=drive-harddisk
 loadType=
 margin=2

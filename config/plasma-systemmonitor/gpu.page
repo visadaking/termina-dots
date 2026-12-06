@@ -2,24 +2,42 @@
 Title=Usage
 chartFace=org.kde.ksysguard.linechart
 
+[Face-350000000000001][SensorColors]
+gpu/gpu0/usage=141,75,77
+gpu/gpu1/usage=75,141,139
+
 [Face-350000000000001][Sensors]
 highPrioritySensorIds=["gpu/gpu[0-9]+/usage"]
 
 [Face-350000000000001][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=30
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
+rangeAutoY=false
 rangeFromY=0
 rangeToY=100
 rangeToYUnit=1002
-rangeAutoY=false
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [Face-350000000000002][Appearance]
 Title=Details
 chartFace=org.kde.ksysguard.textonly
+
+[Face-350000000000002][SensorColors]
+gpu/all/totalVram=75,110,141
+gpu/all/usedPercent=75,77,141
+gpu/all/usedVram=75,141,139
+gpu/gpu0/coreFrequency=110,141,75
+gpu/gpu0/fan1=141,106,75
+gpu/gpu0/memoryFrequency=75,141,106
+gpu/gpu0/power=141,75,77
+gpu/gpu0/temperature=139,75,141
+gpu/gpu1/coreFrequency=141,139,75
+gpu/gpu1/memoryFrequency=77,141,75
+gpu/gpu1/power=141,75,110
+gpu/gpu1/temperature=106,75,141
 
 [Face-350000000000002][Sensors]
 highPrioritySensorIds=["gpu/all/usedVram","gpu/all/totalVram","gpu/all/usedPercent","gpu/gpu[0-9]+/temperature","gpu/gpu[0-9]+/power","gpu/gpu[0-9]+/fan1","gpu/gpu[0-9]+/coreFrequency","gpu/gpu[0-9]+/memoryFrequency"]
@@ -28,58 +46,72 @@ highPrioritySensorIds=["gpu/all/usedVram","gpu/all/totalVram","gpu/all/usedPerce
 Title=Video memory
 chartFace=org.kde.ksysguard.linechart
 
+[Face-350000000000003][SensorColors]
+gpu/gpu0/usedVram=141,75,77
+gpu/gpu1/usedVram=75,141,139
+
 [Face-350000000000003][Sensors]
 highPrioritySensorIds=["gpu/gpu[0-9]+/usedVram"]
 
 [Face-350000000000003][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=30
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [Face-350000000000004][Appearance]
 Title=Temperature
 chartFace=org.kde.ksysguard.linechart
 
+[Face-350000000000004][SensorColors]
+gpu/gpu0/temperature=141,75,77
+gpu/gpu1/temperature=75,141,139
+
 [Face-350000000000004][Sensors]
 highPrioritySensorIds=["gpu/gpu[0-9]+/temperature"]
 
 [Face-350000000000004][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=25
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [Face-350000000000005][Appearance]
 Title=Power draw
 chartFace=org.kde.ksysguard.linechart
 
+[Face-350000000000005][SensorColors]
+gpu/gpu0/power=141,75,77
+gpu/gpu1/power=75,141,139
+
 [Face-350000000000005][Sensors]
 highPrioritySensorIds=["gpu/gpu[0-9]+/power"]
 
 [Face-350000000000005][org.kde.ksysguard.linechart][General]
-showLegend=true
+historyAmount=120
 lineChartFillOpacity=25
 lineChartSmooth=true
-showGridLines=true
-showYAxisLabels=true
 rangeAutoY=true
-historyAmount=120
+showGridLines=true
+showLegend=true
+showYAxisLabels=true
 
 [page]
 Title=GPU
+actionsFace=
 icon=video-display
 loadType=
 margin=2
 version=1
 
 [page][row-0]
+Title=
 heightMode=balanced
 isTitle=false
 name=row-0
@@ -105,6 +137,7 @@ isSeparator=false
 name=section-0
 
 [page][row-1]
+Title=
 heightMode=balanced
 isTitle=false
 name=row-1
@@ -130,6 +163,7 @@ isSeparator=false
 name=section-0
 
 [page][row-2]
+Title=
 heightMode=balanced
 isTitle=false
 name=row-2
