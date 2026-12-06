@@ -12,6 +12,7 @@ my dotfiles, otherwise idk what else to say go read.
   - `config/btop/btop.conf` + `config/btop/tokyo-night.theme`
 - **desktop/app theming bits**
   - `config/gtk-3.0/settings.ini`, `config/gtk-4.0/settings.ini`
+  - `config/plasma-systemmonitor/` (Mission Center-style CPU, Memory, Disks, Network and GPU pages for KDE System Monitor)
   - `plasma/color-schemes/`
   - `wallpapers/`
   - `assets/live-wallpapers/`
@@ -38,6 +39,8 @@ cd termina-dots
 
 the installer backs up existing targets as `*.bak.<timestamp>` before replacing them.
 
+the installer uses the same package set on Arch, Fedora, Debian/Ubuntu, openSUSE, Alpine and Void. packages that are not available in the distro repos are skipped with a warning; on Arch the AUR packages (`papirus-folders`, `brave-bin`, `librewolf-bin`) are installed with `yay`/`paru` when present.
+
 after installing these dotfiles, set/configure the matching themes in KDE Plasma settings:
 
 - **color scheme:** tokyo night / tokyo night storm (included in `plasma/color-schemes/`)
@@ -48,6 +51,13 @@ after installing these dotfiles, set/configure the matching themes in KDE Plasma
 - **fonts:** Maple Mono NF / JetBrainsMono Nerd Font / Symbols Nerd Font
 
 ## nix / hm and flakes
+
+the flake is a thin wrapper around the `nix/` folder:
+
+- `nix/default.nix` — flake outputs and supported systems
+- `nix/module.nix` — Home Manager module for all configs
+
+`terminaDots.kdePlasma.systemMonitor.enable` installs the KDE System Monitor pages and the `plasma-systemmonitor` package (enabled by default).
 
 ```nix
 {

@@ -92,29 +92,94 @@ say "pm:     $PM"
 say
 
 say "== Package install (best effort) =="
+
+# Same package set on every distro. Missing packages are warned about
+# individually so one unavailable package does not abort the install.
+PKGS=(
+  git
+  kitty
+  ghostty
+  btop
+  fastfetch
+  starship
+  mangohud
+  papirus-icon-theme
+  kvantum
+  qbittorrent
+)
+
+install_pkgs_batch() {
+  local pm="$1"
+  shift
+  case "$pm" in
+    pacman) run_as_root pacman -S --needed --noconfirm "$@" ;;
+    apt) run_as_root apt-get install -y "$@" ;;
+    dnf) run_as_root dnf install -y "$@" ;;
+    zypper) run_as_root zypper --non-interactive install "$@" ;;
+    apk) run_as_root apk add "$@" ;;
+    xbps) run_as_root xbps-install -Sy "$@" ;;
+    *) return 1 ;;
+  esac
+}
+
+install_pkg() {
+  local pm="$1" pkg="$2"
+  case "$pm" in
+    pacman) run_as_root pacman -S --needed --noconfirm "$pkg" ;;
+    apt) run_as_root apt-get install -y "$pkg" ;;
+    dnf) run_as_root dnf install -y "$pkg" ;;
+    zypper) run_as_root zypper --non-interactive install "$pkg" ;;
+    apk) run_as_root apk add "$pkg" ;;
+    xbps) run_as_root xbps-install -Sy "$pkg" ;;
+    *) return 1 ;;
+  esac
+}
+
+install_pkg_list() {
+  local pm="$1"
+  shift
+  local pkg
+  if install_pkgs_batch "$pm" "$@"; then
+    return 0
+  fi
+  warn "batch install failed; retrying packages individually"
+  for pkg in "$@"; do
+    install_pkg "$pm" "$pkg" || warn "could not install $pkg"
+  done
+}
+
 case "$PM" in
   pacman)
-    run_as_root pacman -S --needed --noconfirm git kitty ghostty btop fastfetch starship mangohud papirus-icon-theme papirus-folders kvantum qbittorrent brave-browser librewolf || warn "some packages failed to install (AUR/external repos may be needed)"
+    install_pkg_list pacman "${PKGS[@]}" plasma-systemmonitor
+    aur_helper="$(command -v yay || command -v paru || true)"
+    if [ -n "$aur_helper" ]; then
+      for pkg in papirus-folders brave-bin librewolf-bin; do
+        "$aur_helper" -S --needed --noconfirm "$pkg" || warn "could not install AUR package $pkg"
+      done
+    else
+      warn "papirus-folders/brave-bin/librewolf-bin need an AUR helper (yay or paru)"
+    fi
     ;;
   apt)
     run_as_root apt-get update || warn "apt-get update failed"
-    run_as_root apt-get install -y git kitty btop fastfetch mangohud qbittorrent papirus-icon-theme papirus-folders || warn "some packages failed to install"
-    say "  note: starship/ghostty/brave/librewolf may require external repos or manual install on Debian/Ubuntu"
+    install_pkg_list apt "${PKGS[@]}" plasma-systemmonitor papirus-folders brave-browser librewolf
+    say "  note: brave-browser/librewolf may require external repos on Debian/Ubuntu"
     ;;
   dnf)
-    run_as_root dnf install -y git kitty btop fastfetch starship mangohud papirus-icon-theme papirus-folders qbittorrent || warn "some packages failed to install"
-    say "  note: ghostty/brave/librewolf may require COPR/external repos on Fedora"
+    install_pkg_list dnf "${PKGS[@]}" plasma-systemmonitor papirus-folders brave-browser librewolf
+    say "  note: brave-browser/librewolf may require COPR/external repos on Fedora"
     ;;
   zypper)
-    run_as_root zypper --non-interactive install git kitty btop fastfetch starship mangohud papirus-icon-theme papirus-folders qbittorrent || warn "some packages failed to install"
-    say "  note: ghostty/brave/librewolf may require external repos on openSUSE"
+    install_pkg_list zypper "${PKGS[@]}" plasma6-systemmonitor papirus-folders brave-browser librewolf
+    say "  note: brave-browser/librewolf may require OBS/external repos on openSUSE"
     ;;
   apk)
-    run_as_root apk add git kitty btop fastfetch starship mangohud papirus-icon-theme qbittorrent || warn "some packages failed to install"
-    say "  note: some packages may be unavailable on Alpine"
+    install_pkg_list apk "${PKGS[@]}" plasma-systemmonitor papirus-folders brave-browser librewolf
+    say "  note: some KDE/desktop packages may be unavailable on Alpine"
     ;;
   xbps)
-    run_as_root xbps-install -Sy git kitty btop fastfetch starship mangohud papirus-icon-theme qbittorrent || warn "some packages failed to install"
+    install_pkg_list xbps "${PKGS[@]}" plasma-systemmonitor papirus-folders brave-browser librewolf
+    say "  note: some packages may be unavailable on Void"
     ;;
   *)
     warn "Unknown package manager; install packages manually."
@@ -134,6 +199,7 @@ install_path "$SCRIPT_DIR/config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/se
 install_path "$SCRIPT_DIR/config/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
 
 install_dir_contents "$SCRIPT_DIR/plasma/color-schemes" "$HOME/.local/share/color-schemes"
+install_dir_contents "$SCRIPT_DIR/config/plasma-systemmonitor" "$HOME/.local/share/plasma-systemmonitor"
 install_dir_contents "$SCRIPT_DIR/wallpapers" "$HOME/Pictures/Wallpapers"
 install_dir_contents "$SCRIPT_DIR/assets/live-wallpapers" "$HOME/Videos/Live Wallpapers"
 
