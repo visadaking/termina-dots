@@ -108,6 +108,34 @@ PKGS=(
   qbittorrent
 )
 
+EXTRA_PKGS=(
+  papirus-folders
+  brave-browser
+  librewolf
+)
+
+PACKMAN_PKGS=(
+  ffmpeg
+  gstreamer-plugins-good
+  gstreamer-plugins-bad
+  gstreamer-plugins-ugly
+  gstreamer-plugins-libav
+  libavcodec-full
+  vlc-codecs
+)
+
+is_installed() {
+  local pm="$1" pkg="$2"
+  case "$pm" in
+    pacman) pacman -Qq "$pkg" >/dev/null 2>&1 ;;
+    apt) dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed" ;;
+    dnf | zypper) rpm -q "$pkg" >/dev/null 2>&1 ;;
+    apk) apk info -e "$pkg" >/dev/null 2>&1 ;;
+    xbps) xbps-query -p pkgver "$pkg" >/dev/null 2>&1 ;;
+    *) return 1 ;;
+  esac
+}
+
 install_pkgs_batch() {
   local pm="$1"
   shift
@@ -139,11 +167,25 @@ install_pkg_list() {
   local pm="$1"
   shift
   local pkg
-  if install_pkgs_batch "$pm" "$@"; then
+  local missing=()
+
+  for pkg in "$@"; do
+    if is_installed "$pm" "$pkg"; then
+      say "  already installed: $pkg"
+    else
+      missing+=("$pkg")
+    fi
+  done
+
+  if [ ${#missing[@]} -eq 0 ]; then
+    return 0
+  fi
+
+  if install_pkgs_batch "$pm" "${missing[@]}"; then
     return 0
   fi
   warn "batch install failed; retrying packages individually"
-  for pkg in "$@"; do
+  for pkg in "${missing[@]}"; do
     install_pkg "$pm" "$pkg" || warn "could not install $pkg"
   done
 }
@@ -166,8 +208,8 @@ install_aur_helper() {
   fi
 
   say "  bootstrapping yay-bin from the AUR"
-  install_pkg pacman base-devel || warn "could not install base-devel"
-  install_pkg pacman git || warn "could not install git"
+  pacman -Qg base-devel >/dev/null 2>&1 || install_pkg pacman base-devel || warn "could not install base-devel"
+  is_installed pacman git || install_pkg pacman git || warn "could not install git"
 
   local pkg dir
   for pkg in yay-bin paru-bin; do
@@ -185,36 +227,87 @@ install_aur_helper() {
   return 1
 }
 
+install_aur_pkg_list() {
+  local pkg
+  for pkg in "$@"; do
+    if is_installed pacman "$pkg"; then
+      say "  already installed: $pkg"
+      continue
+    fi
+    "$AUR_HELPER" -S --needed --noconfirm "$pkg" || warn "could not install AUR package $pkg"
+  done
+}
+
+# openSUSE only: Packman provides the multimedia codecs.
+add_packman_repo() {
+  local id="" version="" repo=""
+  if [ -r /etc/os-release ]; then
+    # shellcheck disable=SC1091
+    . /etc/os-release
+    id="${ID:-}"
+    version="${VERSION_ID:-}"
+  fi
+
+  case "$id" in
+    opensuse-tumbleweed) repo="https://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Tumbleweed/" ;;
+    opensuse-leap) repo="https://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Leap_${version}/" ;;
+    opensuse-slowroll) repo="https://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Slowroll/" ;;
+    *) warn "unknown openSUSE release; skipping Packman repo"; return 1 ;;
+  esac
+
+  if run_as_root zypper --non-interactive repos packman >/dev/null 2>&1; then
+    say "  Packman repo already present"
+  else
+    run_as_root zypper --non-interactive addrepo --check --refresh --priority 90 "$repo" packman \
+      || { warn "could not add Packman repo"; return 1; }
+  fi
+  run_as_root zypper --non-interactive --gpg-auto-import-keys refresh packman \
+    || warn "could not refresh Packman repo"
+}
+
+install_packman_pkg_list() {
+  local pkg vendor
+  for pkg in "$@"; do
+    vendor="$(rpm -q --qf '%{VENDOR}' "$pkg" 2>/dev/null || true)"
+    if is_installed zypper "$pkg" && printf '%s' "$vendor" | grep -qi packman; then
+      say "  already installed from Packman: $pkg"
+      continue
+    fi
+    run_as_root zypper --non-interactive install --from packman --allow-vendor-change "$pkg" \
+      || warn "could not install $pkg from Packman"
+  done
+}
+
 case "$PM" in
   pacman)
     install_pkg_list pacman "${PKGS[@]}" plasma-systemmonitor
     if install_aur_helper; then
-      for pkg in papirus-folders brave-bin librewolf-bin; do
-        "$AUR_HELPER" -S --needed --noconfirm "$pkg" || warn "could not install AUR package $pkg"
-      done
+      install_aur_pkg_list papirus-folders brave-bin librewolf-bin
     else
       warn "papirus-folders/brave-bin/librewolf-bin need an AUR helper (yay or paru)"
     fi
     ;;
   apt)
     run_as_root apt-get update || warn "apt-get update failed"
-    install_pkg_list apt "${PKGS[@]}" plasma-systemmonitor papirus-folders brave-browser librewolf
+    install_pkg_list apt "${PKGS[@]}" plasma-systemmonitor "${EXTRA_PKGS[@]}"
     say "  note: brave-browser/librewolf may require external repos on Debian/Ubuntu"
     ;;
   dnf)
-    install_pkg_list dnf "${PKGS[@]}" plasma-systemmonitor papirus-folders brave-browser librewolf
+    install_pkg_list dnf "${PKGS[@]}" plasma-systemmonitor "${EXTRA_PKGS[@]}"
     say "  note: brave-browser/librewolf may require COPR/external repos on Fedora"
     ;;
   zypper)
-    install_pkg_list zypper "${PKGS[@]}" plasma6-systemmonitor papirus-folders brave-browser librewolf
+    add_packman_repo
+    install_pkg_list zypper "${PKGS[@]}" plasma6-systemmonitor "${EXTRA_PKGS[@]}"
+    install_packman_pkg_list "${PACKMAN_PKGS[@]}"
     say "  note: brave-browser/librewolf may require OBS/external repos on openSUSE"
     ;;
   apk)
-    install_pkg_list apk "${PKGS[@]}" plasma-systemmonitor papirus-folders brave-browser librewolf
+    install_pkg_list apk "${PKGS[@]}" plasma-systemmonitor "${EXTRA_PKGS[@]}"
     say "  note: some KDE/desktop packages may be unavailable on Alpine"
     ;;
   xbps)
-    install_pkg_list xbps "${PKGS[@]}" plasma-systemmonitor papirus-folders brave-browser librewolf
+    install_pkg_list xbps "${PKGS[@]}" plasma-systemmonitor "${EXTRA_PKGS[@]}"
     say "  note: some packages may be unavailable on Void"
     ;;
   *)
