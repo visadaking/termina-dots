@@ -148,13 +148,49 @@ install_pkg_list() {
   done
 }
 
+# Arch-only. Other distros keep using their native package manager and skip
+# packages that are not available in their repos.
+install_aur_helper() {
+  if have yay; then
+    AUR_HELPER="$(command -v yay)"
+    return 0
+  fi
+  if have paru; then
+    AUR_HELPER="$(command -v paru)"
+    return 0
+  fi
+
+  if [ "$(id -u)" -eq 0 ]; then
+    warn "run the installer as a normal user so yay/paru can be built"
+    return 1
+  fi
+
+  say "  bootstrapping yay-bin from the AUR"
+  install_pkg pacman base-devel || warn "could not install base-devel"
+  install_pkg pacman git || warn "could not install git"
+
+  local pkg dir
+  for pkg in yay-bin paru-bin; do
+    dir="$(mktemp -d)"
+    if git clone --depth=1 "https://aur.archlinux.org/${pkg}.git" "$dir/$pkg" \
+      && (cd "$dir/$pkg" && makepkg -si --noconfirm); then
+      rm -rf "$dir"
+      AUR_HELPER="$(command -v yay || command -v paru || true)"
+      [ -n "$AUR_HELPER" ] && return 0
+    fi
+    rm -rf "$dir"
+    warn "failed to build $pkg"
+  done
+
+  return 1
+}
+
 case "$PM" in
   pacman)
     install_pkg_list pacman "${PKGS[@]}" plasma-systemmonitor
-    aur_helper="$(command -v yay || command -v paru || true)"
-    if [ -n "$aur_helper" ]; then
+    if install_aur_helper; then
       for pkg in papirus-folders brave-bin librewolf-bin; do
-        "$aur_helper" -S --needed --noconfirm "$pkg" || warn "could not install AUR package $pkg"
+        "$AUR_HELPER" -S --needed --noconfirm "$pkg" || warn "could not install AUR package $pkg"
       done
     else
       warn "papirus-folders/brave-bin/librewolf-bin need an AUR helper (yay or paru)"

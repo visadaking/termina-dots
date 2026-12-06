@@ -39,7 +39,7 @@ cd termina-dots
 
 the installer backs up existing targets as `*.bak.<timestamp>` before replacing them.
 
-the installer uses the same package set on Arch, Fedora, Debian/Ubuntu, openSUSE, Alpine and Void. packages that are not available in the distro repos are skipped with a warning; on Arch the AUR packages (`papirus-folders`, `brave-bin`, `librewolf-bin`) are installed with `yay`/`paru` when present.
+the installer uses the same package set on Arch, Fedora, Debian/Ubuntu, openSUSE, Alpine and Void. packages that are not available in the distro repos are skipped with a warning; on Arch it bootstraps `yay-bin` (or `paru-bin`) when no AUR helper is present, then installs `papirus-folders`, `brave-bin` and `librewolf-bin`.
 
 after installing these dotfiles, set/configure the matching themes in KDE Plasma settings:
 
