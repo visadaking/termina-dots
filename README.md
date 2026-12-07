@@ -45,7 +45,7 @@ after installing these dotfiles, set/configure the matching themes in KDE Plasma
 
 - **color scheme:** tokyo night / tokyo night storm (included in `plasma/color-schemes/`)
 - **icons:** papirus dark (installer applies teal folders via `papirus-folders` when available)
-- **cursor:** simp1e tokyo night storm (package name may vary by repo/AUR)
+- **cursor:** simp1e, white and black variants (`Simp1e` / `Simp1e-Dark`; package name may vary by repo/AUR)
 - **gtk theme:** tokyo night GTK theme (variant/package may vary)
 - **wallpapers:** included in `wallpapers/` (installer can copy to `~/Pictures/Wallpapers`)
 - **fonts:** Maple Mono NF / JetBrainsMono Nerd Font / Symbols Nerd Font
