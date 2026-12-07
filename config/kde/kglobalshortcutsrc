@@ -347,7 +347,7 @@ switch to next activity=none,none,Switch to Next Activity
 switch to previous activity=none,none,Switch to Previous Activity
 toggle do not disturb=none,none,Toggle do not disturb
 
-[services][com.mitchellh.ghostty.desktop]
+[services][kitty.desktop]
 _launch=Meta+T
 
 [services][maid-runner.desktop]
