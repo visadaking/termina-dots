@@ -45,7 +45,7 @@ after installing these dotfiles, set/configure the matching themes in KDE Plasma
 
 - **color scheme:** tokyo night / tokyo night storm (included in `plasma/color-schemes/`)
 - **icons:** papirus dark (installer applies teal folders via `papirus-folders` when available)
-- **cursor:** simp1e, white and black variants (`Simp1e` / `Simp1e-Dark`; package name may vary by repo/AUR)
+- **cursor:** simp1e tokyo night storm (dark, default) / tokyo night white (light) (package name may vary by repo/AUR)
 - **gtk theme:** tokyo night GTK theme (variant/package may vary)
 - **wallpapers:** included in `wallpapers/` (installer can copy to `~/Pictures/Wallpapers`)
 - **fonts:** Maple Mono NF / JetBrainsMono Nerd Font / Symbols Nerd Font
@@ -56,6 +56,7 @@ the flake is a thin wrapper around the `nix/` folder:
 
 - `nix/default.nix` — flake outputs and supported systems
 - `nix/module.nix` — Home Manager module for all configs
+- `pkgs/simp1e-cursors.nix` — Simp1e cursor theme (Tokyo Night Storm dark + white), exposed as `packages.<system>.simp1e-cursors`
 
 `terminaDots.kdePlasma.systemMonitor.enable` installs the KDE System Monitor pages and the `plasma-systemmonitor` package (enabled by default).
 
