@@ -12,7 +12,7 @@ my dotfiles, otherwise idk what else to say go read.
   - `config/btop/btop.conf` + `config/btop/tokyo-night.theme`
 - **desktop/app theming bits**
   - `config/gtk-3.0/settings.ini`, `config/gtk-4.0/settings.ini`
-  - `config/plasma-systemmonitor/` (Mission Center-style CPU, Memory, Disks, Network and GPU pages for KDE System Monitor)
+  - `config/plasma-systemmonitor/`
   - `plasma/color-schemes/`
   - `wallpapers/`
   - `assets/live-wallpapers/`
