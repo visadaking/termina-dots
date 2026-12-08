@@ -329,6 +329,7 @@ install_path "$SCRIPT_DIR/config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/se
 install_path "$SCRIPT_DIR/config/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
 
 install_dir_contents "$SCRIPT_DIR/plasma/color-schemes" "$HOME/.local/share/color-schemes"
+install_path "$SCRIPT_DIR/plasma/desktoptheme/termina" "$HOME/.local/share/plasma/desktoptheme/termina"
 install_dir_contents "$SCRIPT_DIR/config/plasma-systemmonitor" "$HOME/.local/share/plasma-systemmonitor"
 install_dir_contents "$SCRIPT_DIR/wallpapers" "$HOME/Pictures/Wallpapers"
 install_dir_contents "$SCRIPT_DIR/assets/live-wallpapers" "$HOME/Videos/Live Wallpapers"
@@ -421,6 +422,11 @@ if have papirus-folders; then
   say "== Applying Papirus teal folders =="
   papirus-folders -C teal --theme Papirus-Dark -o || warn "failed to apply Papirus-Dark teal folders"
   papirus-folders -C teal --theme Papirus -o || warn "failed to apply Papirus teal folders"
+fi
+
+if have plasma-apply-desktoptheme; then
+  say "== Applying termina Plasma style =="
+  plasma-apply-desktoptheme termina || warn "failed to apply the termina Plasma style"
 fi
 
 say

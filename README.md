@@ -14,6 +14,7 @@ my dotfiles, otherwise idk what else to say go read.
   - `config/gtk-3.0/settings.ini`, `config/gtk-4.0/settings.ini`
   - `config/plasma-systemmonitor/`
   - `plasma/color-schemes/`
+  - `plasma/desktoptheme/termina/` (Breeze with the task indicator under app icons, flat notification header, adaptive panel)
   - `wallpapers/`
   - `assets/live-wallpapers/`
   - `assets/feishin/`
@@ -43,6 +44,7 @@ the installer uses the same package set on Arch, Fedora, Debian/Ubuntu, openSUSE
 
 after installing these dotfiles, set/configure the matching themes in KDE Plasma settings:
 
+- **plasma style:** termina (included in `plasma/desktoptheme/termina/`, the installer applies it)
 - **color scheme:** tokyo night / tokyo night storm (included in `plasma/color-schemes/`)
 - **icons:** papirus dark (installer applies teal folders via `papirus-folders` when available)
 - **cursor:** simp1e tokyo night white (default) / tokyo night storm (dark) (package name may vary by repo/AUR)

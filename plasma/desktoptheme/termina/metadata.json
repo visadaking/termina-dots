@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "visa"
+            }
+        ],
+        "Description": "Breeze with the task indicator at the bottom and a flat notification header",
+        "EnabledByDefault": true,
+        "Id": "termina",
+        "License": "LGPL 2.1+",
+        "Name": "termina",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

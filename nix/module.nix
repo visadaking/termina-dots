@@ -52,6 +52,11 @@ in
       default = true;
       description = "Install Plasma color schemes.";
     };
+    plasmaStyle.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Install the termina Plasma style (Breeze with the task indicator under app icons).";
+    };
     systemMonitor.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -141,6 +146,9 @@ in
         "color-schemes/TokyoNight.colors".source = src + "/plasma/color-schemes/TokyoNight.colors";
         "color-schemes/TokyoNightStorm.colors".source =
           src + "/plasma/color-schemes/TokyoNightStorm.colors";
+      })
+      (lib.mkIf cfg.plasmaStyle.enable {
+        "plasma/desktoptheme/termina".source = src + "/plasma/desktoptheme/termina";
       })
       (lib.mkIf cfg.systemMonitor.enable {
         "plasma-systemmonitor/cpu.page".source = src + "/config/plasma-systemmonitor/cpu.page";
