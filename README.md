@@ -2,7 +2,7 @@
 
 my dotfiles, otherwise idk what else to say go read.
 
-everything here uses the **Termina** theme: one palette (based on Tokyo Night Storm) shared by the KDE colour scheme, Plasma style, GTK theme, Kitty, btop, Sable, Telegram and the wallpapers.
+everything here uses the **Termina** theme: one palette (based on Tokyo Night Storm) shared by the KDE colour scheme, Plasma style, GTK theme, cursors, Kitty, btop, Sable, Telegram and the wallpapers.
 
 ## in here
 
@@ -14,6 +14,7 @@ everything here uses the **Termina** theme: one palette (based on Tokyo Night St
   - `config/btop/btop.conf` + `config/btop/termina.theme`
 - **desktop/app theming bits**
   - `config/gtk-3.0/settings.ini`, `config/gtk-4.0/settings.ini`
+  - `cursors/Termina-Morning/`, `cursors/Termina-Night/`
   - `config/plasma-systemmonitor/`
   - `plasma/color-schemes/`
   - `plasma/desktoptheme/termina/` (Breeze with the task indicator under app icons, flat notification header, adaptive panel)
@@ -49,7 +50,7 @@ after installing these dotfiles, set/configure the matching themes in KDE Plasma
 - **plasma style:** termina (included in `plasma/desktoptheme/termina/`, the installer applies it)
 - **color scheme:** Termina (included in `plasma/color-schemes/Termina.colors`, the installer applies it)
 - **icons:** papirus dark (installer applies teal folders via `papirus-folders` when available)
-- **cursor:** Termina Morning (default, white) / Termina Night (dark), based on Simp1e
+- **cursor:** Termina Morning (default, white) / Termina Night (dark), based on Simp1e (included in `cursors/`, the installer applies Termina Morning)
 - **gtk theme:** Termina (included in `gtk/Termina/`, based on Tokyonight-GTK-Theme, GPL-3.0-or-later)
 - **wallpapers:** included in `wallpapers/` (installer can copy to `~/Pictures/Wallpapers`)
 - **fonts:** Maple Mono NF / JetBrainsMono Nerd Font / Symbols Nerd Font

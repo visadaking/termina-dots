@@ -326,6 +326,8 @@ install_path "$SCRIPT_DIR/config/starship/starship.toml" "$HOME/.config/starship
 install_path "$SCRIPT_DIR/config/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
 install_path "$SCRIPT_DIR/config/MangoHud/MangoHud.conf" "$HOME/.config/MangoHud/MangoHud.conf"
 install_path "$SCRIPT_DIR/gtk/Termina" "$HOME/.local/share/themes/Termina"
+install_path "$SCRIPT_DIR/cursors/Termina-Morning" "$HOME/.local/share/icons/Termina-Morning"
+install_path "$SCRIPT_DIR/cursors/Termina-Night" "$HOME/.local/share/icons/Termina-Night"
 install_path "$SCRIPT_DIR/config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
 install_path "$SCRIPT_DIR/config/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
 
@@ -432,6 +434,10 @@ if have plasma-apply-desktoptheme; then
 fi
 if have plasma-apply-colorscheme; then
   plasma-apply-colorscheme Termina || warn "failed to apply the Termina color scheme"
+fi
+if have plasma-apply-cursortheme; then
+  say "== Applying the Termina Morning cursor =="
+  plasma-apply-cursortheme Termina-Morning --size 24 || warn "failed to apply the Termina Morning cursor"
 fi
 
 say
