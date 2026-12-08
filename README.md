@@ -49,7 +49,7 @@ after installing these dotfiles, set/configure the matching themes in KDE Plasma
 - **plasma style:** termina (included in `plasma/desktoptheme/termina/`, the installer applies it)
 - **color scheme:** Termina (included in `plasma/color-schemes/Termina.colors`, the installer applies it)
 - **icons:** papirus dark (installer applies teal folders via `papirus-folders` when available)
-- **cursor:** simp1e tokyo night white (default) / tokyo night storm (dark) (package name may vary by repo/AUR)
+- **cursor:** Termina Morning (default, white) / Termina Night (dark), based on Simp1e
 - **gtk theme:** Termina (included in `gtk/Termina/`, based on Tokyonight-GTK-Theme, GPL-3.0-or-later)
 - **wallpapers:** included in `wallpapers/` (installer can copy to `~/Pictures/Wallpapers`)
 - **fonts:** Maple Mono NF / JetBrainsMono Nerd Font / Symbols Nerd Font
@@ -61,7 +61,7 @@ the flake is a thin wrapper around the `nix/` folder:
 - `nix/default.nix` — flake outputs and supported systems
 - `nix/module.nix` — Home Manager module for all configs
 - `pkgs/termina-gtk-theme.nix` — Termina GTK theme, exposed as `packages.<system>.termina-gtk-theme`
-- `pkgs/simp1e-cursors.nix` — Simp1e cursor theme (Tokyo Night Storm dark + white), exposed as `packages.<system>.simp1e-cursors`
+- `pkgs/termina-cursors.nix` — Termina cursor themes (Night + Morning, based on Simp1e), exposed as `packages.<system>.termina-cursors`
 
 `terminaDots.kdePlasma.systemMonitor.enable` installs the KDE System Monitor pages and the `plasma-systemmonitor` package (enabled by default).
 

@@ -1,4 +1,4 @@
-name:Simp1e Tokyo Night White
+name:Termina Morning
 
 shadow:1a1b26
 shadow_opacity:0.35
