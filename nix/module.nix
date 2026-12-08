@@ -45,7 +45,7 @@ in
     gtk.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Install the Termina GTK theme and GTK 3/4 settings.";
+      description = "Install the Termina GTK theme, cursor themes and GTK 3/4 settings.";
     };
     plasmaColorSchemes.enable = lib.mkOption {
       type = lib.types.bool;
@@ -159,7 +159,10 @@ in
 
     home.packages =
       lib.optionals cfg.systemMonitor.enable [ pkgs.kdePackages.plasma-systemmonitor ]
-      ++ lib.optionals cfg.gtk.enable [ (pkgs.callPackage ../pkgs/termina-gtk-theme.nix { }) ];
+      ++ lib.optionals cfg.gtk.enable [
+        (pkgs.callPackage ../pkgs/termina-gtk-theme.nix { })
+        (pkgs.callPackage ../pkgs/termina-cursors.nix { })
+      ];
 
     home.file = lib.mkMerge [
       (lib.mkIf cfg.wallpapers.enable (

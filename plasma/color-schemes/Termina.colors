@@ -131,7 +131,7 @@ ForegroundPositive=55,140,80
 ForegroundVisited=187,154,247
 
 [General]
-ColorScheme=TokyoNightStorm
+ColorScheme=Termina
 Description=Tokyo Night Storm
 Name=Termina
 shadeSortColumn=true
