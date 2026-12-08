@@ -166,6 +166,8 @@ in
           src + "/wallpapers/lain-suburban-cool-blue-wallhaven-xelyx3.jpg";
         "Pictures/Wallpapers/overcast-suburban-powerlines-wallhaven-d889yo.jpg".source =
           src + "/wallpapers/overcast-suburban-powerlines-wallhaven-d889yo.jpg";
+        "Pictures/Wallpapers/termina-2-slytherin-anime.jpg".source =
+          src + "/wallpapers/termina-2-slytherin-anime.jpg";
         "Pictures/Wallpapers/fastfetch-logo.jpg".source = src + "/wallpapers/fastfetch-logo.jpg";
       })
       (lib.mkIf cfg.liveWallpapers.enable {
