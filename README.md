@@ -2,14 +2,16 @@
 
 my dotfiles, otherwise idk what else to say go read.
 
+everything here uses the **Termina** theme: one palette (based on Tokyo Night Storm) shared by the KDE colour scheme, Plasma style, GTK theme, Kitty, btop, Sable, Telegram and the wallpapers.
+
 ## in here
 
 - **terminal / shell / CLI**
-  - `config/kitty/kitty.conf` + `config/kitty/themes/noctalia.conf`
+  - `config/kitty/kitty.conf` + `config/kitty/themes/termina.conf`
   - `config/ghostty/config`
   - `config/starship/starship.toml`
   - `config/fastfetch/config.jsonc`
-  - `config/btop/btop.conf` + `config/btop/tokyo-night.theme`
+  - `config/btop/btop.conf` + `config/btop/termina.theme`
 - **desktop/app theming bits**
   - `config/gtk-3.0/settings.ini`, `config/gtk-4.0/settings.ini`
   - `config/plasma-systemmonitor/`
@@ -45,10 +47,10 @@ the installer uses the same package set on Arch, Fedora, Debian/Ubuntu, openSUSE
 after installing these dotfiles, set/configure the matching themes in KDE Plasma settings:
 
 - **plasma style:** termina (included in `plasma/desktoptheme/termina/`, the installer applies it)
-- **color scheme:** tokyo night / tokyo night storm (included in `plasma/color-schemes/`)
+- **color scheme:** Termina (included in `plasma/color-schemes/Termina.colors`, the installer applies it)
 - **icons:** papirus dark (installer applies teal folders via `papirus-folders` when available)
 - **cursor:** simp1e tokyo night white (default) / tokyo night storm (dark) (package name may vary by repo/AUR)
-- **gtk theme:** tokyo night GTK theme (variant/package may vary)
+- **gtk theme:** Termina (included in `gtk/Termina/`, based on Tokyonight-GTK-Theme, GPL-3.0-or-later)
 - **wallpapers:** included in `wallpapers/` (installer can copy to `~/Pictures/Wallpapers`)
 - **fonts:** Maple Mono NF / JetBrainsMono Nerd Font / Symbols Nerd Font
 
@@ -58,6 +60,7 @@ the flake is a thin wrapper around the `nix/` folder:
 
 - `nix/default.nix` — flake outputs and supported systems
 - `nix/module.nix` — Home Manager module for all configs
+- `pkgs/termina-gtk-theme.nix` — Termina GTK theme, exposed as `packages.<system>.termina-gtk-theme`
 - `pkgs/simp1e-cursors.nix` — Simp1e cursor theme (Tokyo Night Storm dark + white), exposed as `packages.<system>.simp1e-cursors`
 
 `terminaDots.kdePlasma.systemMonitor.enable` installs the KDE System Monitor pages and the `plasma-systemmonitor` package (enabled by default).

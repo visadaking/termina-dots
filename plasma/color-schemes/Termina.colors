@@ -19,12 +19,12 @@ IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate=32,35,48
-BackgroundNormal=43,46,64
+BackgroundAlternate=44,50,74
+BackgroundNormal=65,73,107
 DecorationFocus=122,162,247
 DecorationHover=122,162,247
 ForegroundActive=122,162,247
-ForegroundInactive=86,95,137
+ForegroundInactive=128,137,179
 ForegroundLink=122,162,247
 ForegroundNegative=247,118,142
 ForegroundNeutral=209,134,54
@@ -33,12 +33,12 @@ ForegroundPositive=55,140,80
 ForegroundVisited=187,154,247
 
 [Colors:Complementary]
-BackgroundAlternate=22,22,30
-BackgroundNormal=26,27,38
+BackgroundAlternate=31,35,53
+BackgroundNormal=36,40,59
 DecorationFocus=122,162,247
 DecorationHover=122,162,247
 ForegroundActive=122,162,247
-ForegroundInactive=86,95,137
+ForegroundInactive=128,137,179
 ForegroundLink=122,162,247
 ForegroundNegative=247,118,142
 ForegroundNeutral=209,134,54
@@ -47,12 +47,12 @@ ForegroundPositive=55,140,80
 ForegroundVisited=187,154,247
 
 [Colors:Header]
-BackgroundAlternate=26,27,38
-BackgroundNormal=22,22,30
+BackgroundAlternate=36,40,59
+BackgroundNormal=31,35,53
 DecorationFocus=122,162,247
 DecorationHover=122,162,247
 ForegroundActive=122,162,247
-ForegroundInactive=86,95,137
+ForegroundInactive=128,137,179
 ForegroundLink=122,162,247
 ForegroundNegative=247,118,142
 ForegroundNeutral=209,134,54
@@ -61,12 +61,12 @@ ForegroundPositive=55,140,80
 ForegroundVisited=187,154,247
 
 [Colors:Header][Inactive]
-BackgroundAlternate=22,22,30
-BackgroundNormal=20,20,27
+BackgroundAlternate=31,35,53
+BackgroundNormal=27,30,46
 DecorationFocus=122,162,247
 DecorationHover=122,162,247
 ForegroundActive=122,162,247
-ForegroundInactive=86,95,137
+ForegroundInactive=128,137,179
 ForegroundLink=122,162,247
 ForegroundNegative=247,118,142
 ForegroundNeutral=209,134,54
@@ -75,26 +75,26 @@ ForegroundPositive=55,140,80
 ForegroundVisited=187,154,247
 
 [Colors:Selection]
-BackgroundAlternate=51,70,124
+BackgroundAlternate=54,74,130
 BackgroundNormal=122,162,247
 DecorationFocus=122,162,247
 DecorationHover=122,162,247
-ForegroundActive=26,27,38
-ForegroundInactive=86,95,137
-ForegroundLink=26,27,38
+ForegroundActive=36,40,59
+ForegroundInactive=78,85,117
+ForegroundLink=36,40,59
 ForegroundNegative=247,118,142
 ForegroundNeutral=209,134,54
-ForegroundNormal=26,27,38
+ForegroundNormal=36,40,59
 ForegroundPositive=55,140,80
 ForegroundVisited=187,154,247
 
 [Colors:Tooltip]
-BackgroundAlternate=26,27,38
-BackgroundNormal=22,22,30
+BackgroundAlternate=36,40,59
+BackgroundNormal=31,35,53
 DecorationFocus=122,162,247
 DecorationHover=122,162,247
 ForegroundActive=122,162,247
-ForegroundInactive=86,95,137
+ForegroundInactive=128,137,179
 ForegroundLink=122,162,247
 ForegroundNegative=247,118,142
 ForegroundNeutral=209,134,54
@@ -103,12 +103,12 @@ ForegroundPositive=55,140,80
 ForegroundVisited=187,154,247
 
 [Colors:View]
-BackgroundAlternate=22,22,30
-BackgroundNormal=26,27,38
+BackgroundAlternate=31,35,53
+BackgroundNormal=36,40,59
 DecorationFocus=122,162,247
 DecorationHover=122,162,247
 ForegroundActive=122,162,247
-ForegroundInactive=86,95,137
+ForegroundInactive=128,137,179
 ForegroundLink=122,162,247
 ForegroundNegative=247,118,142
 ForegroundNeutral=209,134,54
@@ -117,12 +117,12 @@ ForegroundPositive=55,140,80
 ForegroundVisited=187,154,247
 
 [Colors:Window]
-BackgroundAlternate=22,22,30
-BackgroundNormal=22,22,30
+BackgroundAlternate=31,35,53
+BackgroundNormal=31,35,53
 DecorationFocus=122,162,247
 DecorationHover=122,162,247
 ForegroundActive=122,162,247
-ForegroundInactive=86,95,137
+ForegroundInactive=128,137,179
 ForegroundLink=122,162,247
 ForegroundNegative=247,118,142
 ForegroundNeutral=209,134,54
@@ -131,18 +131,18 @@ ForegroundPositive=55,140,80
 ForegroundVisited=187,154,247
 
 [General]
-ColorScheme=TokyoNight
-Description=Tokyo Night
-Name=Tokyo Night
+ColorScheme=TokyoNightStorm
+Description=Tokyo Night Storm
+Name=Termina
 shadeSortColumn=true
 
 [KDE]
 contrast=4
 
 [WM]
-activeBackground=22,22,30
+activeBackground=31,35,53
 activeBlend=192,202,245
 activeForeground=192,202,245
-inactiveBackground=20,20,27
-inactiveBlend=86,95,137
-inactiveForeground=86,95,137
+inactiveBackground=27,30,46
+inactiveBlend=128,137,179
+inactiveForeground=128,137,179

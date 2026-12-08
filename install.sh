@@ -318,13 +318,14 @@ say
 
 say "== Installing configs =="
 install_path "$SCRIPT_DIR/config/btop/btop.conf" "$HOME/.config/btop/btop.conf"
-install_path "$SCRIPT_DIR/config/btop/tokyo-night.theme" "$HOME/.config/btop/themes/tokyo-night.theme"
+install_path "$SCRIPT_DIR/config/btop/termina.theme" "$HOME/.config/btop/themes/termina.theme"
 install_path "$SCRIPT_DIR/config/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
 install_dir_contents "$SCRIPT_DIR/config/kitty/themes" "$HOME/.config/kitty/themes"
 install_path "$SCRIPT_DIR/config/ghostty/config" "$HOME/.config/ghostty/config"
 install_path "$SCRIPT_DIR/config/starship/starship.toml" "$HOME/.config/starship.toml"
 install_path "$SCRIPT_DIR/config/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
 install_path "$SCRIPT_DIR/config/MangoHud/MangoHud.conf" "$HOME/.config/MangoHud/MangoHud.conf"
+install_path "$SCRIPT_DIR/gtk/Termina" "$HOME/.local/share/themes/Termina"
 install_path "$SCRIPT_DIR/config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
 install_path "$SCRIPT_DIR/config/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
 
@@ -390,7 +391,8 @@ install_path "$SCRIPT_DIR/config/vesktop/settings/settings.json" "$HOME/.config/
 install_path "$SCRIPT_DIR/config/applications/vesktop.desktop" "$HOME/.local/share/applications/vesktop.desktop"
 
 # Sable
-install_path "$SCRIPT_DIR/assets/sable/termina-tokyo-night.sable.css" "$HOME/.local/share/sable-themes/termina-tokyo-night.sable.css"
+install_path "$SCRIPT_DIR/assets/sable/termina.sable.css" "$HOME/.local/share/sable-themes/termina.sable.css"
+install_path "$SCRIPT_DIR/assets/telegram/Termina.tdesktop-theme" "$HOME/.local/share/TelegramDesktop/tdata/themes/Termina.tdesktop-theme"
 
 # Brave policies (system-wide)
 install_system_file "$SCRIPT_DIR/config/brave/policies/termina.json" "/etc/brave/policies/managed/termina.json"
@@ -427,6 +429,9 @@ fi
 if have plasma-apply-desktoptheme; then
   say "== Applying termina Plasma style =="
   plasma-apply-desktoptheme termina || warn "failed to apply the termina Plasma style"
+fi
+if have plasma-apply-colorscheme; then
+  plasma-apply-colorscheme Termina || warn "failed to apply the Termina color scheme"
 fi
 
 say

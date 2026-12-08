@@ -45,12 +45,12 @@ in
     gtk.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Install GTK 3/4 settings.";
+      description = "Install the Termina GTK theme and GTK 3/4 settings.";
     };
     plasmaColorSchemes.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Install Plasma color schemes.";
+      description = "Install the Termina Plasma color scheme.";
     };
     plasmaStyle.enable = lib.mkOption {
       type = lib.types.bool;
@@ -64,8 +64,8 @@ in
     };
     wallpapers.enable = lib.mkOption {
       type = lib.types.bool;
-      default = false;
-      description = "Install wallpapers to ~/Pictures/Wallpapers.";
+      default = true;
+      description = "Install the Termina wallpapers to ~/Pictures/Wallpapers.";
     };
     liveWallpapers.enable = lib.mkOption {
       type = lib.types.bool;
@@ -108,12 +108,12 @@ in
     xdg.configFile = lib.mkMerge [
       (lib.mkIf cfg.kitty.enable {
         "kitty/kitty.conf".source = src + "/config/kitty/kitty.conf";
-        "kitty/themes/noctalia.conf".source = src + "/config/kitty/themes/noctalia.conf";
+        "kitty/themes/termina.conf".source = src + "/config/kitty/themes/termina.conf";
       })
       (lib.mkIf cfg.ghostty.enable { "ghostty/config".source = src + "/config/ghostty/config"; })
       (lib.mkIf cfg.btop.enable {
         "btop/btop.conf".source = src + "/config/btop/btop.conf";
-        "btop/themes/tokyo-night.theme".source = src + "/config/btop/tokyo-night.theme";
+        "btop/themes/termina.theme".source = src + "/config/btop/termina.theme";
       })
       (lib.mkIf cfg.starship.enable { "starship.toml".source = src + "/config/starship/starship.toml"; })
       (lib.mkIf cfg.fastfetch.enable {
@@ -143,9 +143,7 @@ in
 
     xdg.dataFile = lib.mkMerge [
       (lib.mkIf cfg.plasmaColorSchemes.enable {
-        "color-schemes/TokyoNight.colors".source = src + "/plasma/color-schemes/TokyoNight.colors";
-        "color-schemes/TokyoNightStorm.colors".source =
-          src + "/plasma/color-schemes/TokyoNightStorm.colors";
+        "color-schemes/Termina.colors".source = src + "/plasma/color-schemes/Termina.colors";
       })
       (lib.mkIf cfg.plasmaStyle.enable {
         "plasma/desktoptheme/termina".source = src + "/plasma/desktoptheme/termina";
@@ -159,31 +157,21 @@ in
       })
     ];
 
-    home.packages = lib.mkIf cfg.systemMonitor.enable [
-      pkgs.kdePackages.plasma-systemmonitor
-    ];
+    home.packages =
+      lib.optionals cfg.systemMonitor.enable [ pkgs.kdePackages.plasma-systemmonitor ]
+      ++ lib.optionals cfg.gtk.enable [ (pkgs.callPackage ../pkgs/termina-gtk-theme.nix { }) ];
 
     home.file = lib.mkMerge [
-      (lib.mkIf cfg.wallpapers.enable {
-        "Pictures/Wallpapers/715139.jpg".source = src + "/wallpapers/715139.jpg";
-        "Pictures/Wallpapers/ergo-proxy-kw9yj7-1920x1080.png".source =
-          src + "/wallpapers/ergo-proxy-kw9yj7-1920x1080.png";
-        "Pictures/Wallpapers/ergo-proxy-ne782l-2500x1406.jpg".source =
-          src + "/wallpapers/ergo-proxy-ne782l-2500x1406.jpg";
-        "Pictures/Wallpapers/lain-suburban-cool-blue-wallhaven-xelyx3.jpg".source =
-          src + "/wallpapers/lain-suburban-cool-blue-wallhaven-xelyx3.jpg";
-        "Pictures/Wallpapers/overcast-suburban-powerlines-wallhaven-d889yo.jpg".source =
-          src + "/wallpapers/overcast-suburban-powerlines-wallhaven-d889yo.jpg";
-        "Pictures/Wallpapers/termina-2-slytherin-anime.jpg".source =
-          src + "/wallpapers/termina-2-slytherin-anime.jpg";
-        "Pictures/Wallpapers/fastfetch-logo.jpg".source = src + "/wallpapers/fastfetch-logo.jpg";
-      })
+      (lib.mkIf cfg.wallpapers.enable (
+        lib.mapAttrs' (
+          name: _: lib.nameValuePair "Pictures/Wallpapers/${name}" { source = src + "/wallpapers/${name}"; }
+        ) (builtins.readDir (src + "/wallpapers"))
+      ))
       (lib.mkIf cfg.liveWallpapers.enable {
         "Videos/Live Wallpapers/default.mp4".source = src + "/assets/live-wallpapers/default.mp4";
       })
       (lib.mkIf cfg.sable.enable {
-        ".local/share/sable-themes/termina-tokyo-night.sable.css".source =
-          src + "/assets/sable/termina-tokyo-night.sable.css";
+        ".local/share/sable-themes/termina.sable.css".source = src + "/assets/sable/termina.sable.css";
       })
     ];
 

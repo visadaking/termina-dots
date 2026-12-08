@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Termina
+Comment=Termina GTK theme (based on Tokyonight-GTK-Theme by Fausto-Korpsvart, GPL-3.0-or-later)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Termina
+IconTheme=Papirus-Dark
+CursorTheme=Simp1e-Tokyo-Night-White
