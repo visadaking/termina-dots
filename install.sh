@@ -399,6 +399,15 @@ install_path "$SCRIPT_DIR/cursors/Termina-Night" "$HOME/.local/share/icons/Termi
 install_path "$SCRIPT_DIR/config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
 install_path "$SCRIPT_DIR/config/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
 
+# KDE Plasma config files. install_path backs up any existing target as
+# *.bak.<timestamp> first, so a previous setup can be restored by renaming it back.
+install_path "$SCRIPT_DIR/config/kde/kdeglobals" "$HOME/.config/kdeglobals"
+install_path "$SCRIPT_DIR/config/kde/kglobalshortcutsrc" "$HOME/.config/kglobalshortcutsrc"
+install_path "$SCRIPT_DIR/config/kde/kcminputrc" "$HOME/.config/kcminputrc"
+install_path "$SCRIPT_DIR/config/kde/kscreenlockerrc" "$HOME/.config/kscreenlockerrc"
+install_path "$SCRIPT_DIR/config/kde/kwinrc" "$HOME/.config/kwinrc"
+install_path "$SCRIPT_DIR/config/kde/plasma-org.kde.plasma.desktop-appletsrc" "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+
 install_dir_contents "$SCRIPT_DIR/plasma/color-schemes" "$HOME/.local/share/color-schemes"
 install_path "$SCRIPT_DIR/plasma/desktoptheme/termina" "$HOME/.local/share/plasma/desktoptheme/termina"
 install_dir_contents "$SCRIPT_DIR/config/plasma-systemmonitor" "$HOME/.local/share/plasma-systemmonitor"
@@ -510,6 +519,6 @@ fi
 
 say
 say "Done. Backups (*.bak.*) were created before replacements where needed."
-say "Note: Plasma panels/widgets/kwin layouts are device-specific and not included."
+say "Note: to revert a file, move its matching *.bak.<timestamp> backup back into place."
 say
 say "Reboot (or log out and back in) so everything applies correctly."
