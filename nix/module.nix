@@ -183,7 +183,7 @@ in
                         qb_dir="$HOME/.config/qBittorrent"
                         engines_dir="$qb_dir/nova3/engines"
                         conf="$qb_dir/qBittorrent.conf"
-                        secrets="${config.home.homeDirectory}/Projects/termina-dots/secrets/qBittorrent.secrets.conf"
+                        secrets="${config.home.homeDirectory}/Projects/nix/termina-dots/secrets/qBittorrent.secrets.conf"
                         $DRY_RUN_CMD mkdir -p "$engines_dir"
                         if [ ! -e "$conf" ]; then
                           $DRY_RUN_CMD install -m 600 ${
