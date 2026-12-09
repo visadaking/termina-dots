@@ -513,8 +513,8 @@ if have plasma-apply-colorscheme; then
   plasma-apply-colorscheme Termina || warn "failed to apply the Termina color scheme"
 fi
 if have plasma-apply-cursortheme; then
-  say "== Applying the Termina Morning cursor =="
-  plasma-apply-cursortheme Termina-Morning --size 24 || warn "failed to apply the Termina Morning cursor"
+  say "== Applying the Termina Night cursor =="
+  plasma-apply-cursortheme Termina-Night --size 24 || warn "failed to apply the Termina Night cursor"
 fi
 
 say
