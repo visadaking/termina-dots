@@ -85,17 +85,64 @@ install_system_file() {
 }
 
 PM="$(detect_pm)"
+
+# Identify the distro so package names that belong to other distros are never
+# installed or attempted.
+DISTRO_ID=""
+DISTRO_LIKE=""
+DISTRO_NAME="unknown"
+if [ -r /etc/os-release ]; then
+  # shellcheck disable=SC1091
+  . /etc/os-release
+  DISTRO_ID="${ID:-}"
+  DISTRO_LIKE="${ID_LIKE:-}"
+  DISTRO_NAME="${PRETTY_NAME:-${NAME:-$DISTRO_ID}}"
+fi
+
+detect_family() {
+  case "$1" in
+    arch | cachyos | endeavouros | manjaro | garuda | artix | arcolinux | rebornos) echo arch ;;
+    debian | ubuntu | linuxmint | pop | elementary | zorin | kali | neon | raspbian | mx) echo debian ;;
+    fedora | nobara | bazzite | rhel | centos | rocky | almalinux) echo fedora ;;
+    opensuse* | suse | sles | sled) echo opensuse ;;
+    alpine | postmarketos) echo alpine ;;
+    void) echo void ;;
+    *) return 1 ;;
+  esac
+}
+
+DISTRO_FAMILY="$(detect_family "$DISTRO_ID" || true)"
+if [ -z "$DISTRO_FAMILY" ]; then
+  for like in $DISTRO_LIKE; do
+    DISTRO_FAMILY="$(detect_family "$like" || true)"
+    [ -n "$DISTRO_FAMILY" ] && break
+  done
+fi
+if [ -z "$DISTRO_FAMILY" ]; then
+  case "$PM" in
+    pacman) DISTRO_FAMILY=arch ;;
+    apt) DISTRO_FAMILY=debian ;;
+    dnf) DISTRO_FAMILY=fedora ;;
+    zypper) DISTRO_FAMILY=opensuse ;;
+    apk) DISTRO_FAMILY=alpine ;;
+    xbps) DISTRO_FAMILY=void ;;
+    *) DISTRO_FAMILY=unknown ;;
+  esac
+fi
+
 say "== termina-dots installer =="
 say "source: $SCRIPT_DIR"
 say "mode:   $MODE"
+say "distro: $DISTRO_NAME ($DISTRO_FAMILY)"
 say "pm:     $PM"
 say
 
 say "== Package install (best effort) =="
 
-# Same package set on every distro. Missing packages are warned about
-# individually so one unavailable package does not abort the install.
-PKGS=(
+# Package sets are selected by distro family. Only the array for the detected
+# distro is installed, so package names that belong to other distros are never
+# attempted. Missing packages are warned about individually.
+COMMON_PKGS=(
   git
   kitty
   ghostty
@@ -108,21 +155,42 @@ PKGS=(
   qbittorrent
 )
 
-EXTRA_PKGS=(
-  papirus-folders
-  brave-browser
-  librewolf
-)
+DISTRO_PKGS=()
+EXTRA_PKGS=()
+AUR_PKGS=()
+PACKMAN_PKGS=()
 
-PACKMAN_PKGS=(
-  ffmpeg
-  gstreamer-plugins-good
-  gstreamer-plugins-bad
-  gstreamer-plugins-ugly
-  gstreamer-plugins-libav
-  libavcodec-full
-  vlc-codecs
-)
+case "$DISTRO_FAMILY" in
+  arch)
+    DISTRO_PKGS=(plasma-systemmonitor)
+    AUR_PKGS=(papirus-folders brave-bin librewolf-bin)
+    ;;
+  debian)
+    DISTRO_PKGS=(plasma-systemmonitor)
+    EXTRA_PKGS=(papirus-folders brave-browser librewolf)
+    ;;
+  fedora)
+    DISTRO_PKGS=(plasma-systemmonitor)
+    EXTRA_PKGS=(papirus-folders brave-browser librewolf)
+    ;;
+  opensuse)
+    DISTRO_PKGS=(plasma6-systemmonitor)
+    EXTRA_PKGS=(papirus-folders brave-browser librewolf)
+    PACKMAN_PKGS=(
+      ffmpeg
+      gstreamer-plugins-good
+      gstreamer-plugins-bad
+      gstreamer-plugins-ugly
+      gstreamer-plugins-libav
+      libavcodec-full
+      vlc-codecs
+    )
+    ;;
+  alpine | void)
+    # these distros do not carry the browsers or the folders helper in their repos
+    DISTRO_PKGS=(plasma-systemmonitor)
+    ;;
+esac
 
 is_installed() {
   local pm="$1" pkg="$2"
@@ -278,40 +346,40 @@ install_packman_pkg_list() {
   done
 }
 
-case "$PM" in
-  pacman)
-    install_pkg_list pacman "${PKGS[@]}" plasma-systemmonitor
+case "$DISTRO_FAMILY" in
+  arch)
+    install_pkg_list pacman "${COMMON_PKGS[@]}" "${DISTRO_PKGS[@]}"
     if install_aur_helper; then
-      install_aur_pkg_list papirus-folders brave-bin librewolf-bin
+      install_aur_pkg_list "${AUR_PKGS[@]}"
     else
-      warn "papirus-folders/brave-bin/librewolf-bin need an AUR helper (yay or paru)"
+      warn "${AUR_PKGS[*]} need an AUR helper (yay or paru)"
     fi
     ;;
-  apt)
+  debian)
     run_as_root apt-get update || warn "apt-get update failed"
-    install_pkg_list apt "${PKGS[@]}" plasma-systemmonitor "${EXTRA_PKGS[@]}"
+    install_pkg_list apt "${COMMON_PKGS[@]}" "${DISTRO_PKGS[@]}" "${EXTRA_PKGS[@]}"
     say "  note: brave-browser/librewolf may require external repos on Debian/Ubuntu"
     ;;
-  dnf)
-    install_pkg_list dnf "${PKGS[@]}" plasma-systemmonitor "${EXTRA_PKGS[@]}"
+  fedora)
+    install_pkg_list dnf "${COMMON_PKGS[@]}" "${DISTRO_PKGS[@]}" "${EXTRA_PKGS[@]}"
     say "  note: brave-browser/librewolf may require COPR/external repos on Fedora"
     ;;
-  zypper)
+  opensuse)
     add_packman_repo
-    install_pkg_list zypper "${PKGS[@]}" plasma6-systemmonitor "${EXTRA_PKGS[@]}"
+    install_pkg_list zypper "${COMMON_PKGS[@]}" "${DISTRO_PKGS[@]}" "${EXTRA_PKGS[@]}"
     install_packman_pkg_list "${PACKMAN_PKGS[@]}"
     say "  note: brave-browser/librewolf may require OBS/external repos on openSUSE"
     ;;
-  apk)
-    install_pkg_list apk "${PKGS[@]}" plasma-systemmonitor "${EXTRA_PKGS[@]}"
+  alpine)
+    install_pkg_list apk "${COMMON_PKGS[@]}" "${DISTRO_PKGS[@]}"
     say "  note: some KDE/desktop packages may be unavailable on Alpine"
     ;;
-  xbps)
-    install_pkg_list xbps "${PKGS[@]}" plasma-systemmonitor "${EXTRA_PKGS[@]}"
+  void)
+    install_pkg_list xbps "${COMMON_PKGS[@]}" "${DISTRO_PKGS[@]}"
     say "  note: some packages may be unavailable on Void"
     ;;
   *)
-    warn "Unknown package manager; install packages manually."
+    warn "unknown distro (pm: $PM); install packages manually."
     ;;
 esac
 say
