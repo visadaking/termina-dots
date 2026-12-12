@@ -130,6 +130,35 @@ if [ -z "$DISTRO_FAMILY" ]; then
   esac
 fi
 
+# Plasma application launcher button: show the logo of the distro the dots run
+# on instead of the snowflake the panel layout was designed around. Papirus
+# ships distributor-logo-<distro>; unknown distros keep the KDE start icon.
+launcher_icon_name() {
+  case "$DISTRO_ID" in
+    nixos) echo nix-snowflake-white ;;
+    arch) echo distributor-logo-archlinux ;;
+    artix) echo distributor-logo-artix ;;
+    arcolinux) echo distributor-logo-arcolinux ;;
+    endeavouros) echo distributor-logo-endeavouros ;;
+    manjaro) echo distributor-logo-manjaro ;;
+    cachyos | garuda | rebornos) echo distributor-logo-archlinux ;;
+    debian | elementary | pureos) echo distributor-logo-debian ;;
+    ubuntu | neon) echo distributor-logo-ubuntu ;;
+    linuxmint) echo distributor-logo-linux-mint ;;
+    pop) echo distributor-logo-pop-os ;;
+    zorin) echo distributor-logo-zorin ;;
+    kali) echo distributor-logo-kali-linux ;;
+    raspbian) echo distributor-logo-raspbian ;;
+    mx) echo distributor-logo-mx ;;
+    fedora | nobara | bazzite) echo distributor-logo-fedora ;;
+    rhel | centos | rocky | almalinux) echo distributor-logo-rhel ;;
+    opensuse* | suse | sles | sled) echo distributor-logo-opensuse ;;
+    alpine | postmarketos) echo distributor-logo-alpine ;;
+    void) echo distributor-logo-void ;;
+    *) echo start-here-kde ;;
+  esac
+}
+
 say "== termina-dots installer =="
 say "source: $SCRIPT_DIR"
 say "mode:   $MODE"
@@ -407,6 +436,20 @@ install_path "$SCRIPT_DIR/config/kde/kcminputrc" "$HOME/.config/kcminputrc"
 install_path "$SCRIPT_DIR/config/kde/kscreenlockerrc" "$HOME/.config/kscreenlockerrc"
 install_path "$SCRIPT_DIR/config/kde/kwinrc" "$HOME/.config/kwinrc"
 install_path "$SCRIPT_DIR/config/kde/plasma-org.kde.plasma.desktop-appletsrc" "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+
+# The panel layout points the launcher button at the NixOS snowflake. On other
+# distros swap in that distro's logo from Papirus, which the dotfiles already
+# install. install_path may have symlinked the file, so materialize a copy first.
+launcher_icon="$(launcher_icon_name)"
+appletsrc="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+if [ "$launcher_icon" != "nix-snowflake-white" ]; then
+  if [ -L "$appletsrc" ]; then
+    cp --dereference -- "$appletsrc" "$appletsrc.termina-tmp"
+    mv -- "$appletsrc.termina-tmp" "$appletsrc"
+  fi
+  sed -i "s|^customButtonImage=.*|customButtonImage=$launcher_icon|" "$appletsrc"
+  say "  launcher icon: $launcher_icon"
+fi
 
 install_dir_contents "$SCRIPT_DIR/plasma/color-schemes" "$HOME/.local/share/color-schemes"
 install_path "$SCRIPT_DIR/plasma/desktoptheme/termina" "$HOME/.local/share/plasma/desktoptheme/termina"
