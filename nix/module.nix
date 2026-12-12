@@ -57,6 +57,11 @@ in
       default = true;
       description = "Install the termina Plasma style (Breeze with the task indicator under app icons).";
     };
+    systemSounds.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Install the Modern Minimal UI sound theme.";
+    };
     systemMonitor.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -147,6 +152,9 @@ in
       })
       (lib.mkIf cfg.plasmaStyle.enable {
         "plasma/desktoptheme/termina".source = src + "/plasma/desktoptheme/termina";
+      })
+      (lib.mkIf cfg.systemSounds.enable {
+        "sounds/modern-minimal-ui-sounds".source = src + "/assets/sounds/modern-minimal-ui-sounds";
       })
       (lib.mkIf cfg.systemMonitor.enable {
         "plasma-systemmonitor/cpu.page".source = src + "/config/plasma-systemmonitor/cpu.page";

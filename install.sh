@@ -410,6 +410,7 @@ install_path "$SCRIPT_DIR/config/kde/plasma-org.kde.plasma.desktop-appletsrc" "$
 
 install_dir_contents "$SCRIPT_DIR/plasma/color-schemes" "$HOME/.local/share/color-schemes"
 install_path "$SCRIPT_DIR/plasma/desktoptheme/termina" "$HOME/.local/share/plasma/desktoptheme/termina"
+install_path "$SCRIPT_DIR/assets/sounds/modern-minimal-ui-sounds" "$HOME/.local/share/sounds/modern-minimal-ui-sounds"
 install_dir_contents "$SCRIPT_DIR/config/plasma-systemmonitor" "$HOME/.local/share/plasma-systemmonitor"
 install_dir_contents "$SCRIPT_DIR/wallpapers" "$HOME/Pictures/Wallpapers"
 install_dir_contents "$SCRIPT_DIR/assets/live-wallpapers" "$HOME/Videos/Live Wallpapers"

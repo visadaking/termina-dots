@@ -163,6 +163,9 @@ Sort reversed=false
 Speedbar Width=141
 View Style=DetailTree
 
+[Sounds]
+Theme=modern-minimal-ui-sounds
+
 [WM]
 activeBackground=31,35,53
 activeBlend=192,202,245
