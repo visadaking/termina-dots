@@ -1,7 +1,7 @@
 {
   "logo": {
     "type": "kitty",
-    "source": "/home/visa/.config/fastfetch/fastfetch-logo.jpg",
+    "source": "~/.config/fastfetch/fastfetch-logo.jpg",
     "width": 63,
     "padding": {
       "top": 1,
@@ -18,7 +18,7 @@
     "break",
     {
       "type": "title",
-      "format": "visa@termina",
+      "format": "{user-name}@{host-name}",
       "color": {
         "user": "blue",
         "host": "cyan"
@@ -31,7 +31,7 @@
     },
     {
       "type": "os",
-      "key": "├  OS",
+      "key": "├ 󰌽 OS",
       "keyColor": "blue",
       "format": "{pretty-name}"
     },

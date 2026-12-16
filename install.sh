@@ -11,6 +11,17 @@ say() { printf '%s\n' "$*"; }
 warn() { printf 'WARN: %s\n' "$*" >&2; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
+materialize_file() {
+  local target="$1"
+  if [ -L "$target" ]; then
+    cp --dereference -- "$target" "$target.termina-tmp"
+    mv -- "$target.termina-tmp" "$target"
+  fi
+  if [ -e "$target" ]; then
+    chmod u+w -- "$target" 2>/dev/null || true
+  fi
+}
+
 run_as_root() {
   if [ "$(id -u)" -eq 0 ]; then
     "$@"
@@ -130,6 +141,35 @@ if [ -z "$DISTRO_FAMILY" ]; then
   esac
 fi
 
+# Immutable / ostree systems (Bazzite, Fedora Atomic, Silverblue, Kinoite, ...)
+# must not run dnf install; packages come from the image, Flatpak/Bazaar (GUI),
+# or Homebrew (CLI), with rpm-ostree layering only as a last resort.
+IS_IMMUTABLE=0
+if [ -e /run/ostree-booted ]; then
+  IS_IMMUTABLE=1
+else
+  case "$DISTRO_ID" in
+    bazzite | kinoite | silverblue | bluefin | aurora | coreos | fedora-atomic*) IS_IMMUTABLE=1 ;;
+  esac
+fi
+
+flatpak_in_use() {
+  local appid="$1"
+  [ "$IS_IMMUTABLE" -eq 1 ] || { have flatpak && flatpak info "$appid" >/dev/null 2>&1; }
+}
+
+migrate_dir_to_flatpak() {
+  local src="$1" dst="$2" label="$3"
+  [ -d "$src" ] || return 0
+  if [ -e "$dst" ]; then
+    warn "$label: both $src and $dst exist; leaving them untouched"
+    return 0
+  fi
+  mkdir -p -- "$(dirname -- "$dst")"
+  mv -- "$src" "$dst"
+  say "  migrated $label to Flatpak path: $src -> $dst"
+}
+
 # Plasma application launcher button: show the logo of the distro the dots run
 # on instead of the snowflake the panel layout was designed around. Papirus
 # ships distributor-logo-<distro>; unknown distros keep the KDE start icon.
@@ -163,7 +203,11 @@ say "== termina-dots installer =="
 say "source: $SCRIPT_DIR"
 say "mode:   $MODE"
 say "distro: $DISTRO_NAME ($DISTRO_FAMILY)"
-say "pm:     $PM"
+if [ "$IS_IMMUTABLE" -eq 1 ]; then
+  say "pm:     rpm-ostree (immutable; Flatpak/Brew)"
+else
+  say "pm:     $PM"
+fi
 say
 
 say "== Package install (best effort) =="
@@ -375,6 +419,103 @@ install_packman_pkg_list() {
   done
 }
 
+# Immutable (ostree / Bazzite) package handling.
+rpm_installed() {
+  have rpm && rpm -q "$1" >/dev/null 2>&1
+}
+
+brew_bin() {
+  if have brew; then
+    command -v brew
+  elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    echo /home/linuxbrew/.linuxbrew/bin/brew
+  fi
+}
+
+brew_install_pkg() {
+  local b
+  b="$(brew_bin || true)"
+  if [ -z "$b" ]; then
+    warn "Homebrew not found; install manually: $*"
+    return 0
+  fi
+  say "  installing via Homebrew: $*"
+  "$b" install "$@" || warn "brew install $* failed"
+}
+
+flatpak_install_app() {
+  local appid="$1" label="$2"
+  if ! have flatpak; then
+    warn "$label: Flatpak is not available; install $appid manually"
+    return 0
+  fi
+  if flatpak info "$appid" >/dev/null 2>&1; then
+    say "  already installed (flatpak): $label"
+    return 0
+  fi
+  say "  installing Flatpak: $label ($appid)"
+  if flatpak install --noninteractive -y flathub "$appid" >/dev/null 2>&1 \
+    || {
+      flatpak remote-add --user --if-not-exists flathub \
+        https://flathub.org/repo/flathub.flatpakrepo >/dev/null 2>&1 \
+        && flatpak install --user --noninteractive -y flathub "$appid" >/dev/null 2>&1
+    }; then
+    say "  installed (flatpak): $label"
+  else
+    warn "could not install $appid automatically; install it from Bazaar or run: flatpak install flathub $appid"
+  fi
+}
+
+install_ostree_packages() {
+  say "  immutable/ostree system detected; not using dnf"
+  say "  using existing image packages, Flatpak for GUI apps, and Homebrew for CLI tools"
+
+  if have git; then say "  already installed: git"; else brew_install_pkg git; fi
+  if have btop; then say "  already installed: btop"; else brew_install_pkg btop; fi
+  if have fastfetch; then say "  already installed: fastfetch"; else brew_install_pkg fastfetch; fi
+  if have starship; then say "  already installed: starship"; else brew_install_pkg starship; fi
+
+  flatpak_install_app com.brave.Browser "Brave"
+  flatpak_install_app io.gitlab.librewolf-community "LibreWolf"
+  flatpak_install_app org.qbittorrent.qBittorrent "qBittorrent"
+  flatpak_install_app dev.vencord.Vesktop "Vesktop"
+  flatpak_install_app org.telegram.desktop "Telegram"
+
+  local -a rpm_ostree_missing=()
+  if ! have kitty; then rpm_ostree_missing+=(kitty); fi
+  if ! have ghostty; then
+    warn "ghostty: not in Fedora/Bazzite repos, Flathub, or Homebrew; install manually if you want it (config is still installed)"
+  fi
+  if ! have mangohud; then rpm_ostree_missing+=(mangohud); fi
+  if ! have kvantummanager && ! rpm_installed kvantum; then rpm_ostree_missing+=(kvantum); fi
+  if [ ! -f /usr/share/icons/Papirus-Dark/index.theme ] \
+    && [ ! -f "$HOME/.local/share/icons/Papirus-Dark/index.theme" ] \
+    && [ ! -f /run/current-system/sw/share/icons/Papirus-Dark/index.theme ]; then
+    rpm_ostree_missing+=(papirus-icon-theme)
+  else
+    say "  already installed: papirus-icon-theme"
+  fi
+  if ! have plasma-systemmonitor && ! rpm_installed plasma-systemmonitor; then
+    rpm_ostree_missing+=(plasma-systemmonitor)
+  fi
+
+  if [ ${#rpm_ostree_missing[@]} -gt 0 ]; then
+    say "  Missing system packages not available via Flatpak/Brew:"
+    say "    ${rpm_ostree_missing[*]}"
+    say "  Last resort on Bazzite (layering; needs a reboot and can pause updates):"
+    say "    sudo rpm-ostree install ${rpm_ostree_missing[*]}"
+    case " ${rpm_ostree_missing[*]} " in
+      *" papirus-icon-theme "*)
+        say "  Tip: Papirus can also be installed user-level (see README) instead of layering it."
+        ;;
+    esac
+  fi
+
+  if ! have papirus-folders && [ ! -x "$HOME/.local/bin/papirus-folders" ]; then
+    warn "papirus-folders not found; teal folder colors will be skipped (install the user-level script; see README)"
+  fi
+}
+
 case "$DISTRO_FAMILY" in
   arch)
     install_pkg_list pacman "${COMMON_PKGS[@]}" "${DISTRO_PKGS[@]}"
@@ -390,8 +531,12 @@ case "$DISTRO_FAMILY" in
     say "  note: brave-browser/librewolf may require external repos on Debian/Ubuntu"
     ;;
   fedora)
-    install_pkg_list dnf "${COMMON_PKGS[@]}" "${DISTRO_PKGS[@]}" "${EXTRA_PKGS[@]}"
-    say "  note: brave-browser/librewolf may require COPR/external repos on Fedora"
+    if [ "$IS_IMMUTABLE" -eq 1 ]; then
+      install_ostree_packages
+    else
+      install_pkg_list dnf "${COMMON_PKGS[@]}" "${DISTRO_PKGS[@]}" "${EXTRA_PKGS[@]}"
+      say "  note: brave-browser/librewolf may require COPR/external repos on Fedora"
+    fi
     ;;
   opensuse)
     add_packman_repo
@@ -421,6 +566,7 @@ install_dir_contents "$SCRIPT_DIR/config/kitty/themes" "$HOME/.config/kitty/them
 install_path "$SCRIPT_DIR/config/ghostty/config" "$HOME/.config/ghostty/config"
 install_path "$SCRIPT_DIR/config/starship/starship.toml" "$HOME/.config/starship.toml"
 install_path "$SCRIPT_DIR/config/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+install_path "$SCRIPT_DIR/wallpapers/fastfetch-logo.jpg" "$HOME/.config/fastfetch/fastfetch-logo.jpg"
 install_path "$SCRIPT_DIR/config/MangoHud/MangoHud.conf" "$HOME/.config/MangoHud/MangoHud.conf"
 install_path "$SCRIPT_DIR/gtk/Termina" "$HOME/.local/share/themes/Termina"
 install_path "$SCRIPT_DIR/cursors/Termina-Morning" "$HOME/.local/share/icons/Termina-Morning"
@@ -442,24 +588,125 @@ install_path "$SCRIPT_DIR/config/kde/plasma-org.kde.plasma.desktop-appletsrc" "$
 # install. install_path may have symlinked the file, so materialize a copy first.
 launcher_icon="$(launcher_icon_name)"
 appletsrc="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+kscreenrc="$HOME/.config/kscreenlockerrc"
+kwinrc="$HOME/.config/kwinrc"
+
+have_live_wallpaper=0
+if [ -d "$HOME/.local/share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn" ] \
+  || [ -d /usr/share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn ] \
+  || [ -d /run/current-system/sw/share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn ]; then
+  have_live_wallpaper=1
+fi
+have_btearbuds=0
+if [ -d "$HOME/.local/share/plasma/plasmoids/com.local.btearbuds" ] \
+  || [ -d /usr/share/plasma/plasmoids/com.local.btearbuds ] \
+  || [ -d /run/current-system/sw/share/plasma/plasmoids/com.local.btearbuds ]; then
+  have_btearbuds=1
+fi
+have_kzones=0
+if [ -d "$HOME/.local/share/kwin/scripts/kzones" ] \
+  || [ -d /usr/share/kwin/scripts/kzones ] \
+  || [ -d /run/current-system/sw/share/kwin/scripts/kzones ]; then
+  have_kzones=1
+fi
+
 if [ "$launcher_icon" != "nix-snowflake-white" ]; then
-  if [ -L "$appletsrc" ]; then
-    cp --dereference -- "$appletsrc" "$appletsrc.termina-tmp"
-    mv -- "$appletsrc.termina-tmp" "$appletsrc"
-  fi
+  materialize_file "$appletsrc"
   sed -i "s|^customButtonImage=.*|customButtonImage=$launcher_icon|" "$appletsrc"
   say "  launcher icon: $launcher_icon"
+fi
+
+if [ "$have_live_wallpaper" -eq 0 ] && [ -f "$appletsrc" ]; then
+  materialize_file "$appletsrc"
+  sed -i 's|^wallpaperplugin=luisbocanegra\.smart\.video\.wallpaper\.reborn$|wallpaperplugin=org.kde.image|' "$appletsrc"
+  say "  live wallpaper plugin not installed; using static wallpaper"
+  if [ -f "$kscreenrc" ]; then
+    materialize_file "$kscreenrc"
+    if have python3; then
+      python3 - "$kscreenrc" "$HOME" <<'PY'
+import re, sys
+from pathlib import Path
+conf = Path(sys.argv[1])
+home = Path(sys.argv[2])
+text = conf.read_text()
+text = re.sub(
+    r'(?m)^WallpaperPlugin=luisbocanegra\.smart\.video\.wallpaper\.reborn$',
+    'WallpaperPlugin=org.kde.image',
+    text,
+)
+if '[Greeter][Wallpaper][org.kde.image][General]' not in text:
+    wallpaper = home / 'Pictures/Wallpapers/ergo-proxy-kw9yj7-1920x1080.png'
+    text = text.rstrip('\n') + (
+        '\n\n[Greeter][Wallpaper][org.kde.image][General]\n'
+        f'Image={wallpaper.as_uri()}\n'
+    )
+conf.write_text(text)
+PY
+    else
+      sed -i 's|^WallpaperPlugin=luisbocanegra\.smart\.video\.wallpaper\.reborn$|WallpaperPlugin=org.kde.image|' "$kscreenrc"
+    fi
+  fi
+fi
+
+if [ "$have_btearbuds" -eq 0 ] && [ -f "$appletsrc" ]; then
+  materialize_file "$appletsrc"
+  if have python3; then
+    python3 - "$appletsrc" <<'PY'
+import re, sys
+from pathlib import Path
+conf = Path(sys.argv[1])
+out = []
+skip = False
+for line in conf.read_text().splitlines(keepends=True):
+    if line.startswith('['):
+        skip = line.startswith('[Containments][2][Applets][39]')
+    if not skip:
+        out.append(line)
+text = ''.join(out)
+def reorder(match):
+    parts = [part for part in match.group(1).split(';') if part and part != '39']
+    return 'AppletOrder=' + ';'.join(parts) + '\n'
+text = re.sub(r'(?m)^AppletOrder=([^\n]*)\n?', reorder, text, count=1)
+conf.write_text(text)
+PY
+    say "  panel widget com.local.btearbuds not installed; removed it from the panel layout"
+  else
+    warn "com.local.btearbuds is not installed; remove applet 39 from $appletsrc manually"
+  fi
+fi
+
+if [ "$have_kzones" -eq 0 ] && [ -f "$kwinrc" ]; then
+  materialize_file "$kwinrc"
+  sed -i 's/^kzonesEnabled=true$/kzonesEnabled=false/' "$kwinrc"
+  say "  KZones KWin script not installed; disabled kzones (optional)"
 fi
 
 install_dir_contents "$SCRIPT_DIR/plasma/color-schemes" "$HOME/.local/share/color-schemes"
 install_path "$SCRIPT_DIR/plasma/desktoptheme/termina" "$HOME/.local/share/plasma/desktoptheme/termina"
 install_path "$SCRIPT_DIR/assets/sounds/modern-minimal-ui-sounds" "$HOME/.local/share/sounds/modern-minimal-ui-sounds"
 install_dir_contents "$SCRIPT_DIR/config/plasma-systemmonitor" "$HOME/.local/share/plasma-systemmonitor"
-install_dir_contents "$SCRIPT_DIR/wallpapers" "$HOME/Pictures/Wallpapers"
+# fastfetch-logo.jpg lives in wallpapers/ but is the fastfetch logo, not a wallpaper.
+for wallpaper in "$SCRIPT_DIR/wallpapers"/*; do
+  [ -e "$wallpaper" ] || continue
+  [ "$(basename -- "$wallpaper")" = "fastfetch-logo.jpg" ] && continue
+  install_path "$wallpaper" "$HOME/Pictures/Wallpapers/$(basename -- "$wallpaper")"
+done
 install_dir_contents "$SCRIPT_DIR/assets/live-wallpapers" "$HOME/Videos/Live Wallpapers"
 
-# qBittorrent
-qb_conf="$HOME/.config/qBittorrent/qBittorrent.conf"
+# qBittorrent (Flatpak config/data paths on Bazzite/immutable systems)
+qb_flatpak_id="org.qbittorrent.qBittorrent"
+qb_uses_flatpak=0
+if flatpak_in_use "$qb_flatpak_id"; then
+  qb_uses_flatpak=1
+  qb_config_dir="$HOME/.var/app/$qb_flatpak_id/config/qBittorrent"
+  qb_data_dir="$HOME/.var/app/$qb_flatpak_id/data/qBittorrent"
+  migrate_dir_to_flatpak "$HOME/.config/qBittorrent" "$qb_config_dir" "qBittorrent config"
+  migrate_dir_to_flatpak "$HOME/.local/share/qBittorrent" "$qb_data_dir" "qBittorrent data"
+else
+  qb_config_dir="$HOME/.config/qBittorrent"
+  qb_data_dir="$HOME/.local/share/qBittorrent"
+fi
+qb_conf="$qb_config_dir/qBittorrent.conf"
 qb_secrets="$SCRIPT_DIR/secrets/qBittorrent.secrets.conf"
 if [ ! -e "$qb_conf" ]; then
   install_path "$SCRIPT_DIR/config/qBittorrent/qBittorrent.conf" "$qb_conf"
@@ -504,49 +751,117 @@ conf_path.write_text(conf)
 PY
   say "  merged local secrets: $qb_secrets"
 fi
-install_dir_contents "$SCRIPT_DIR/config/qBittorrent/nova3/engines" "$HOME/.config/qBittorrent/nova3/engines"
+if [ "$qb_uses_flatpak" -eq 1 ] && [ -f "$qb_conf" ]; then
+  materialize_file "$qb_conf"
+  sed -i "s|^FileLogger\\\\Path=.*|FileLogger\\\\Path=$qb_data_dir/logs|" "$qb_conf"
+fi
+# qBittorrent looks for search plugins in the data dir on newer versions and in
+# the config dir on older ones, so keep both in sync.
+install_dir_contents "$SCRIPT_DIR/config/qBittorrent/nova3/engines" "$qb_config_dir/nova3/engines"
+install_dir_contents "$SCRIPT_DIR/config/qBittorrent/nova3/engines" "$qb_data_dir/nova3/engines"
 
 # Vesktop
-mkdir -p -- "$HOME/.config/vesktop/settings"
-install_path "$SCRIPT_DIR/config/vesktop/settings.json" "$HOME/.config/vesktop/settings.json"
-install_path "$SCRIPT_DIR/config/vesktop/settings/quickCss.css" "$HOME/.config/vesktop/settings/quickCss.css"
-install_path "$SCRIPT_DIR/config/vesktop/settings/settings.json" "$HOME/.config/vesktop/settings/settings.json"
-install_path "$SCRIPT_DIR/config/applications/vesktop.desktop" "$HOME/.local/share/applications/vesktop.desktop"
+vesktop_desktop="$HOME/.local/share/applications/vesktop.desktop"
+if flatpak_in_use dev.vencord.Vesktop; then
+  vesktop_config_dir="$HOME/.var/app/dev.vencord.Vesktop/config/vesktop"
+  migrate_dir_to_flatpak "$HOME/.config/vesktop" "$vesktop_config_dir" "Vesktop config"
+else
+  vesktop_config_dir="$HOME/.config/vesktop"
+fi
+mkdir -p -- "$vesktop_config_dir/settings"
+install_path "$SCRIPT_DIR/config/vesktop/settings.json" "$vesktop_config_dir/settings.json"
+install_path "$SCRIPT_DIR/config/vesktop/settings/quickCss.css" "$vesktop_config_dir/settings/quickCss.css"
+install_path "$SCRIPT_DIR/config/vesktop/settings/settings.json" "$vesktop_config_dir/settings/settings.json"
+install_path "$SCRIPT_DIR/config/applications/vesktop.desktop" "$vesktop_desktop"
+if ! have vesktop && flatpak_in_use dev.vencord.Vesktop; then
+  materialize_file "$vesktop_desktop"
+  sed -i 's|^Exec=.*|Exec=flatpak run dev.vencord.Vesktop %U|' "$vesktop_desktop"
+  say "  vesktop desktop entry: using Flatpak dev.vencord.Vesktop"
+fi
 
 # Sable
 install_path "$SCRIPT_DIR/assets/sable/termina.sable.css" "$HOME/.local/share/sable-themes/termina.sable.css"
-install_path "$SCRIPT_DIR/assets/telegram/Termina.tdesktop-theme" "$HOME/.local/share/TelegramDesktop/tdata/themes/Termina.tdesktop-theme"
 
-# Brave policies (system-wide)
+# Telegram theme
+if flatpak_in_use org.telegram.desktop; then
+  telegram_data_dir="$HOME/.var/app/org.telegram.desktop/data/TelegramDesktop"
+  migrate_dir_to_flatpak "$HOME/.local/share/TelegramDesktop" "$telegram_data_dir" "Telegram data"
+else
+  telegram_data_dir="$HOME/.local/share/TelegramDesktop"
+fi
+install_path "$SCRIPT_DIR/assets/telegram/Termina.tdesktop-theme" "$telegram_data_dir/tdata/themes/Termina.tdesktop-theme"
+
+# Brave policies (system-wide). Flatpak Brave has --filesystem=host-etc and its
+# launcher links /etc/brave/policies into the sandbox, so this path works too.
 install_system_file "$SCRIPT_DIR/config/brave/policies/termina.json" "/etc/brave/policies/managed/termina.json"
+# Migrate the native Brave profile and certificate DB to the Flatpak locations.
+if flatpak_in_use com.brave.Browser; then
+  migrate_dir_to_flatpak "$HOME/.config/BraveSoftware" "$HOME/.var/app/com.brave.Browser/config/BraveSoftware" "Brave profile"
+  migrate_dir_to_flatpak "$HOME/.pki" "$HOME/.var/app/com.brave.Browser/.pki" "Brave NSS certificates"
+fi
 
 # LibreWolf
 install_system_file "$SCRIPT_DIR/config/librewolf/policies.json" "/etc/librewolf/policies/policies.json"
 
-# LibreWolf user.js - install into default profile if found, otherwise ~/.librewolf/default
-lw_base="$HOME/.librewolf"
-lw_profile=""
-if [ -f "$lw_base/profiles.ini" ]; then
-  lw_profile="$(awk -F= '/^Default=/{print $2; exit}' "$lw_base/profiles.ini" || true)"
-  if [ -n "$lw_profile" ] && [ -d "$lw_base/$lw_profile" ]; then
-    lw_profile="$lw_base/$lw_profile"
-  else
-    lw_profile=""
+# LibreWolf Flatpak stores the ~/.librewolf profile under .var/app because of --persist=.librewolf.
+lw_bases=("$HOME/.librewolf")
+if flatpak_in_use io.gitlab.librewolf-community; then
+  lw_flatpak_base="$HOME/.var/app/io.gitlab.librewolf-community/.librewolf"
+  if [ -d "$HOME/.librewolf" ]; then
+    mkdir -p -- "$lw_flatpak_base"
+    if [ ! -e "$lw_flatpak_base/profiles.ini" ]; then
+      say "  copying LibreWolf profile to Flatpak path"
+      cp -a --no-clobber -- "$HOME/.librewolf"/. "$lw_flatpak_base"/ || warn "could not fully copy the LibreWolf profile"
+    else
+      warn "LibreWolf: both native $HOME/.librewolf and Flatpak $lw_flatpak_base exist; leaving them untouched"
+    fi
   fi
+  lw_bases+=("$lw_flatpak_base")
 fi
-if [ -z "$lw_profile" ]; then
-  lw_profile="$(find "$lw_base" -maxdepth 1 -type d -name '*.default*' 2>/dev/null | head -n1 || true)"
-fi
-if [ -z "$lw_profile" ]; then
-  lw_profile="$lw_base/default"
-  mkdir -p -- "$lw_profile"
-fi
-install_path "$SCRIPT_DIR/config/librewolf/user.js" "$lw_profile/user.js"
 
-if have papirus-folders; then
+# LibreWolf user.js - install into default profile if found, otherwise default
+for lw_base in "${lw_bases[@]}"; do
+  lw_profile=""
+  if [ -f "$lw_base/profiles.ini" ]; then
+    lw_profile="$(awk -F= '/^Default=/{print $2; exit}' "$lw_base/profiles.ini" || true)"
+    if [ -n "$lw_profile" ] && [ -d "$lw_base/$lw_profile" ]; then
+      lw_profile="$lw_base/$lw_profile"
+    else
+      lw_profile=""
+    fi
+  fi
+  if [ -z "$lw_profile" ]; then
+    lw_profile="$(find "$lw_base" -maxdepth 1 -type d -name '*.default*' 2>/dev/null | head -n1 || true)"
+  fi
+  if [ -z "$lw_profile" ]; then
+    lw_profile="$lw_base/default"
+    mkdir -p -- "$lw_profile"
+  fi
+  install_path "$SCRIPT_DIR/config/librewolf/user.js" "$lw_profile/user.js"
+done
+
+# Give Flatpaks access to the custom GTK theme/cursors and GTK settings.
+if have flatpak; then
+  say "== Flatpak theming overrides =="
+  flatpak override --user \
+    --filesystem=xdg-config/gtk-3.0:ro \
+    --filesystem=xdg-config/gtk-4.0:ro \
+    --filesystem=xdg-data/themes:ro \
+    --filesystem=xdg-data/icons:ro \
+    || warn "failed to set Flatpak theme/icon overrides; add them with Flatseal or flatpak override"
+  say "  applied user Flatpak overrides for GTK theme/icon access"
+fi
+
+pf="$(command -v papirus-folders || true)"
+if [ -z "$pf" ] && [ -x "$HOME/.local/bin/papirus-folders" ]; then
+  pf="$HOME/.local/bin/papirus-folders"
+fi
+if [ -n "$pf" ]; then
   say "== Applying Papirus teal folders =="
-  papirus-folders -C teal --theme Papirus-Dark -o || warn "failed to apply Papirus-Dark teal folders"
-  papirus-folders -C teal --theme Papirus -o || warn "failed to apply Papirus teal folders"
+  "$pf" -C teal --theme Papirus-Dark -o || warn "failed to apply Papirus-Dark teal folders"
+  "$pf" -C teal --theme Papirus -o || warn "failed to apply Papirus teal folders"
+else
+  say "  papirus-folders not found; skipping Papirus teal folders"
 fi
 
 if have plasma-apply-desktoptheme; then

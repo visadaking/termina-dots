@@ -67,6 +67,11 @@ in
       default = true;
       description = "Install KDE System Monitor pages and Plasma System Monitor.";
     };
+    systemMonitor.installPackage = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Install Plasma System Monitor via Home Manager. Disable on Bazzite if it is already provided by the system image.";
+    };
     wallpapers.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -82,15 +87,35 @@ in
       default = false;
       description = "Install qBittorrent base config and search plugins.";
     };
+    qbittorrent.flatpak = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Use the Flatpak config/data paths for qBittorrent (org.qbittorrent.qBittorrent), as on Bazzite.";
+    };
     vesktop.enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
       description = "Install Vesktop settings/quick CSS.";
     };
+    vesktop.flatpak = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Install Vesktop configs under the Flatpak path (~/.var/app/dev.vencord.Vesktop/config/vesktop).";
+    };
     vesktop.desktopEntry.enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
       description = "Install Vesktop desktop entry.";
+    };
+    vesktop.exec = lib.mkOption {
+      type = lib.types.str;
+      default = "vesktop %U";
+      description = "Exec line for the Vesktop desktop entry. On Bazzite with the Flatpak use \"flatpak run dev.vencord.Vesktop %U\".";
+    };
+    vesktop.icon = lib.mkOption {
+      type = lib.types.str;
+      default = "vesktop";
+      description = "Icon theme name for the Vesktop desktop entry (matches Papirus).";
     };
     sable.enable = lib.mkOption {
       type = lib.types.bool;
@@ -132,7 +157,7 @@ in
         "gtk-3.0/settings.ini".source = src + "/config/gtk-3.0/settings.ini";
         "gtk-4.0/settings.ini".source = src + "/config/gtk-4.0/settings.ini";
       })
-      (lib.mkIf cfg.vesktop.enable {
+      (lib.mkIf (cfg.vesktop.enable && !cfg.vesktop.flatpak) {
         "vesktop/settings.json".source = src + "/config/vesktop/settings.json";
         "vesktop/settings/quickCss.css".source = src + "/config/vesktop/settings/quickCss.css";
         "vesktop/settings/settings.json".source = src + "/config/vesktop/settings/settings.json";
@@ -166,7 +191,9 @@ in
     ];
 
     home.packages =
-      lib.optionals cfg.systemMonitor.enable [ pkgs.kdePackages.plasma-systemmonitor ]
+      lib.optionals (cfg.systemMonitor.enable && cfg.systemMonitor.installPackage) [
+        pkgs.kdePackages.plasma-systemmonitor
+      ]
       ++ lib.optionals cfg.gtk.enable [
         (pkgs.callPackage ../pkgs/termina-gtk-theme.nix { })
         (pkgs.callPackage ../pkgs/termina-cursors.nix { })
@@ -176,8 +203,16 @@ in
       (lib.mkIf cfg.wallpapers.enable (
         lib.mapAttrs' (
           name: _: lib.nameValuePair "Pictures/Wallpapers/${name}" { source = src + "/wallpapers/${name}"; }
-        ) (builtins.readDir (src + "/wallpapers"))
+        ) (lib.filterAttrs (name: _: name != "fastfetch-logo.jpg") (builtins.readDir (src + "/wallpapers")))
       ))
+      (lib.mkIf (cfg.vesktop.enable && cfg.vesktop.flatpak) {
+        ".var/app/dev.vencord.Vesktop/config/vesktop/settings.json".source =
+          src + "/config/vesktop/settings.json";
+        ".var/app/dev.vencord.Vesktop/config/vesktop/settings/quickCss.css".source =
+          src + "/config/vesktop/settings/quickCss.css";
+        ".var/app/dev.vencord.Vesktop/config/vesktop/settings/settings.json".source =
+          src + "/config/vesktop/settings/settings.json";
+      })
       (lib.mkIf cfg.liveWallpapers.enable {
         "Videos/Live Wallpapers/default.mp4".source = src + "/assets/live-wallpapers/default.mp4";
       })
@@ -190,14 +225,25 @@ in
       lib.hm.dag.entryAfter [ "writeBoundary" ] ''
                         qb_dir="$HOME/.config/qBittorrent"
                         engines_dir="$qb_dir/nova3/engines"
+                        engines_data_dir="$HOME/.local/share/qBittorrent/nova3/engines"
+                        ${lib.optionalString cfg.qbittorrent.flatpak ''
+                          qb_dir="$HOME/.var/app/org.qbittorrent.qBittorrent/config/qBittorrent"
+                          engines_dir="$qb_dir/nova3/engines"
+                          engines_data_dir="$HOME/.var/app/org.qbittorrent.qBittorrent/data/qBittorrent/nova3/engines"
+                        ''}
                         conf="$qb_dir/qBittorrent.conf"
                         secrets="${config.home.homeDirectory}/Projects/nix/termina-dots/secrets/qBittorrent.secrets.conf"
-                        $DRY_RUN_CMD mkdir -p "$engines_dir"
+                        $DRY_RUN_CMD mkdir -p "$engines_dir" "$engines_data_dir"
                         if [ ! -e "$conf" ]; then
                           $DRY_RUN_CMD install -m 600 ${
                             src + "/config/qBittorrent/qBittorrent.conf"
                           } "$conf"
                         fi
+                        ${lib.optionalString cfg.qbittorrent.flatpak ''
+                          if [ -f "$conf" ]; then
+                            $DRY_RUN_CMD sed -i "s|^FileLogger\\\\Path=.*|FileLogger\\\\Path=$HOME/.var/app/org.qbittorrent.qBittorrent/data/qBittorrent/logs|" "$conf"
+                          fi
+                        ''}
                         if [ -f "$secrets" ]; then
                           ${pkgs.python3}/bin/python3 - "$conf" "$secrets" <<'PY'
         import re, sys
@@ -238,6 +284,9 @@ in
                         $DRY_RUN_CMD chmod -R u+w "$engines_dir" 2>/dev/null || true
                         $DRY_RUN_CMD cp -r ${src + "/config/qBittorrent/nova3/engines"}/. "$engines_dir"/
                         $DRY_RUN_CMD chmod -R u+w "$engines_dir"
+                        $DRY_RUN_CMD chmod -R u+w "$engines_data_dir" 2>/dev/null || true
+                        $DRY_RUN_CMD cp -r ${src + "/config/qBittorrent/nova3/engines"}/. "$engines_data_dir"/
+                        $DRY_RUN_CMD chmod -R u+w "$engines_data_dir"
       ''
     );
 
@@ -246,8 +295,8 @@ in
         name = "Vesktop";
         genericName = "Internet Messenger";
         comment = "Alternative Discord client with Vencord built-in";
-        exec = "vesktop %U";
-        icon = "${pkgs.papirus-icon-theme}/share/icons/Papirus/64x64/apps/vesktop.svg";
+        exec = cfg.vesktop.exec;
+        icon = cfg.vesktop.icon;
         terminal = false;
         type = "Application";
         categories = [

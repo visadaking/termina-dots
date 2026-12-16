@@ -205,7 +205,7 @@ VideoUrls=[{"filename":"file:///home/visa/Videos/Live Wallpapers/default.mp4","e
 
 [Containments][42][Wallpaper][org.kde.image][General]
 Image=file:///home/visa/Pictures/Wallpapers/ergo-proxy-kw9yj7-1920x1080.png
-SlidePaths=/nix/store/2cps0zl71c8v13pxyimrxcpx126k6ij9-breeze-6.8.2/share/wallpapers/,/run/current-system/sw/share/wallpapers/
+SlidePaths=/usr/share/wallpapers/
 
 [Containments\x5d\x5b1]
 wallpaperplugin=luisbocanegra.smart.video.wallpaper.reborn
