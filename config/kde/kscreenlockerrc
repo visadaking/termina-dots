@@ -5,14 +5,11 @@ LockOnResume=false
 Timeout=0
 
 [Greeter]
-WallpaperPlugin=luisbocanegra.smart.video.wallpaper.reborn
+WallpaperPlugin=org.kde.image
 
 [Greeter][LnF][General]
 hideClockWhenIdle=true
 showMediaControls=false
 
-[Greeter][Wallpaper][luisbocanegra.smart.video.wallpaper.reborn][General]
-DarkLightScheduleState=AAAAAQAAAAgAAAGiDOFaKAAAAAAAAAGiC62NSAAAAaILxa0QAAAAAQAAAaIN/QsoAAABog4VKvAAAAGiEgf8eAAAAAAAAAGiENSosAAAAaIQ7NgYAAAAAQAAAaITIyTAAAABohM7UEAAAAGiFy6isAAAAAAAAAGiFfvIAAAAAaIWE/84AAAAAQAAAaIYSUYoAAABohhhfWAAAAGiHFVM0AAAAAAAAAGiGyLjaAAAAaIbOyZYAAAAAQAAAaIdb29gAAABoh2HslAAAAGiIXv28AAAAAAAAAGiIEn+0AAAAaIgYkmQAAAAAQAAAaIilaBoAAABoiKt6ygAAAGiJqKk+AAAAAAAAAGiJXEaOAAAAaIliWzIAAAAAQAAAaInu9lAAAABoifUK9AAAAGiK8lTAAAAAAAAAAGiKpgxuAAAAaIqsJAAAAAAAQAAAaIs4hYAAAABoiz6dEgAAAGiMPAE8AAAAAAAAAGiL79JOAAAAaIv169QAAAAAQAAAaIyCF54AAABojIgxJA=
-LastVideo=file:///home/visa/Videos/Live Wallpapers/default.mp4
-LastVideoPosition=2500
-VideoUrls=[{"filename":"file:///home/visa/Videos/Live Wallpapers/default.mp4","enabled":true,"duration":0,"customDuration":0,"playbackRate":0,"alternativePlaybackRate":0,"loop":false,"dayNightPhase":4}]
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///home/visa/Pictures/Wallpapers/ergo-proxy-kw9yj7-1920x1080.png

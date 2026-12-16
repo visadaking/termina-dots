@@ -12,6 +12,10 @@ cd termina-dots
 
 `install.sh` sets everything up and backs up anything it replaces as `.bak.<timestamp>`.
 
+## live wallpaper
+
+the screen locker broke for nix, so don't use it.
+
 ## nix / hm and flakes
 
 the flake just gives you a home-manager module. on bazzite use standalone home-manager and don't restore old `/nix/store` symlinks. it handles app configs and plasma themes, while `install.sh` does the kde session stuff.

@@ -77,11 +77,6 @@ in
       default = true;
       description = "Install the Termina wallpapers to ~/Pictures/Wallpapers.";
     };
-    liveWallpapers.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = "Install live wallpapers to ~/Videos/Live Wallpapers.";
-    };
     qbittorrent.enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
@@ -212,9 +207,6 @@ in
           src + "/config/vesktop/settings/quickCss.css";
         ".var/app/dev.vencord.Vesktop/config/vesktop/settings/settings.json".source =
           src + "/config/vesktop/settings/settings.json";
-      })
-      (lib.mkIf cfg.liveWallpapers.enable {
-        "Videos/Live Wallpapers/default.mp4".source = src + "/assets/live-wallpapers/default.mp4";
       })
       (lib.mkIf cfg.sable.enable {
         ".local/share/sable-themes/termina.sable.css".source = src + "/assets/sable/termina.sable.css";

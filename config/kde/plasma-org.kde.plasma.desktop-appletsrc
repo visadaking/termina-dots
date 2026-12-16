@@ -199,24 +199,9 @@ wallpaperplugin=org.kde.image
 DialogHeight=811
 DialogWidth=1356
 
-[Containments][42][Wallpaper][luisbocanegra.smart.video.wallpaper.reborn][General]
-LastVideoPosition=10200
-VideoUrls=[{"filename":"file:///home/visa/Videos/Live Wallpapers/default.mp4","enabled":true,"duration":0,"customDuration":0,"playbackRate":0,"alternativePlaybackRate":0,"loop":false,"dayNightPhase":4}]
-
 [Containments][42][Wallpaper][org.kde.image][General]
 Image=file:///home/visa/Pictures/Wallpapers/ergo-proxy-kw9yj7-1920x1080.png
 SlidePaths=/usr/share/wallpapers/
-
-[Containments\x5d\x5b1]
-wallpaperplugin=luisbocanegra.smart.video.wallpaper.reborn
-
-[Containments\x5d\x5b1\x5d\x5bWallpaper\x5d\x5bluisbocanegra.smart.video.wallpaper.reborn\x5d\x5bGeneral]
-BatteryPausesVideo=false
-FillBlur=false
-MuteMode=5
-PauseMode=0
-ScreenOffPausesVideo=true
-VideoUrls=["file:///home/visa/Videos/Live%20Wallpapers/default.mp4"]
 
 [ScreenMapping]
 itemsOnDisabledScreens=

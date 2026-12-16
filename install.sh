@@ -588,15 +588,8 @@ install_path "$SCRIPT_DIR/config/kde/plasma-org.kde.plasma.desktop-appletsrc" "$
 # install. install_path may have symlinked the file, so materialize a copy first.
 launcher_icon="$(launcher_icon_name)"
 appletsrc="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
-kscreenrc="$HOME/.config/kscreenlockerrc"
 kwinrc="$HOME/.config/kwinrc"
 
-have_live_wallpaper=0
-if [ -d "$HOME/.local/share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn" ] \
-  || [ -d /usr/share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn ] \
-  || [ -d /run/current-system/sw/share/plasma/wallpapers/luisbocanegra.smart.video.wallpaper.reborn ]; then
-  have_live_wallpaper=1
-fi
 have_btearbuds=0
 if [ -d "$HOME/.local/share/plasma/plasmoids/com.local.btearbuds" ] \
   || [ -d /usr/share/plasma/plasmoids/com.local.btearbuds ] \
@@ -614,38 +607,6 @@ if [ "$launcher_icon" != "nix-snowflake-white" ]; then
   materialize_file "$appletsrc"
   sed -i "s|^customButtonImage=.*|customButtonImage=$launcher_icon|" "$appletsrc"
   say "  launcher icon: $launcher_icon"
-fi
-
-if [ "$have_live_wallpaper" -eq 0 ] && [ -f "$appletsrc" ]; then
-  materialize_file "$appletsrc"
-  sed -i 's|^wallpaperplugin=luisbocanegra\.smart\.video\.wallpaper\.reborn$|wallpaperplugin=org.kde.image|' "$appletsrc"
-  say "  live wallpaper plugin not installed; using static wallpaper"
-  if [ -f "$kscreenrc" ]; then
-    materialize_file "$kscreenrc"
-    if have python3; then
-      python3 - "$kscreenrc" "$HOME" <<'PY'
-import re, sys
-from pathlib import Path
-conf = Path(sys.argv[1])
-home = Path(sys.argv[2])
-text = conf.read_text()
-text = re.sub(
-    r'(?m)^WallpaperPlugin=luisbocanegra\.smart\.video\.wallpaper\.reborn$',
-    'WallpaperPlugin=org.kde.image',
-    text,
-)
-if '[Greeter][Wallpaper][org.kde.image][General]' not in text:
-    wallpaper = home / 'Pictures/Wallpapers/ergo-proxy-kw9yj7-1920x1080.png'
-    text = text.rstrip('\n') + (
-        '\n\n[Greeter][Wallpaper][org.kde.image][General]\n'
-        f'Image={wallpaper.as_uri()}\n'
-    )
-conf.write_text(text)
-PY
-    else
-      sed -i 's|^WallpaperPlugin=luisbocanegra\.smart\.video\.wallpaper\.reborn$|WallpaperPlugin=org.kde.image|' "$kscreenrc"
-    fi
-  fi
 fi
 
 if [ "$have_btearbuds" -eq 0 ] && [ -f "$appletsrc" ]; then
@@ -691,7 +652,6 @@ for wallpaper in "$SCRIPT_DIR/wallpapers"/*; do
   [ "$(basename -- "$wallpaper")" = "fastfetch-logo.jpg" ] && continue
   install_path "$wallpaper" "$HOME/Pictures/Wallpapers/$(basename -- "$wallpaper")"
 done
-install_dir_contents "$SCRIPT_DIR/assets/live-wallpapers" "$HOME/Videos/Live Wallpapers"
 
 # qBittorrent (Flatpak config/data paths on Bazzite/immutable systems)
 qb_flatpak_id="org.qbittorrent.qBittorrent"
