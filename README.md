@@ -20,7 +20,7 @@ if you opened a flatpak app before running it, copy your old config over manuall
 
 ## nix / hm and flakes
 
-The flake is a thin wrapper around the `nix/` folder. It is a Home Manager module only: use **standalone Home Manager** on Bazzite, not NixOS system modules, and do not restore old `/nix/store/...` symlinks from NixOS. The module covers terminal/app configs and Plasma themes/data; the KDE session config files (panel layout, `kwinrc`, shortcuts, lock screen, `kdeglobals`) are handled by `install.sh`.
+the flake just gives you a home-manager module. on bazzite use standalone home-manager and don't restore old `/nix/store` symlinks. it handles app configs and plasma themes, while `install.sh` does the kde session stuff.
 
 ```nix
 {
