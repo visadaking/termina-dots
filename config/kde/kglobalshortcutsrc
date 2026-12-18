@@ -1,5 +1,6 @@
 [ActivityManager]
 _k_friendly_name=Activity Manager
+switch-to-activity-7c93afd7-a01f-4cdd-be8c-2d3ac0169cbf=none,none,Switch to activity "Default"
 switch-to-activity-9fab3e4f-d6dd-42df-8fc0-fd80800691e1=none,none,Switch to activity "Default"
 switch-to-activity-e64f5ec7-02c1-4b64-9616-b03da7a57b2f=none,none,Switch to activity "Default"
 
@@ -7,7 +8,7 @@ switch-to-activity-e64f5ec7-02c1-4b64-9616-b03da7a57b2f=none,none,Switch to acti
 Switch keyboard layout to English (US)=none,none,Switch keyboard layout to English (US)
 Switch keyboard layout to Hebrew=none,none,Switch keyboard layout to Hebrew
 Switch to Last-Used Keyboard Layout=Meta+Alt+L,Meta+Alt+L,Switch to Last-Used Keyboard Layout
-Switch to Next Keyboard Layout=Alt+Shift,Meta+Alt+K,
+Switch to Next Keyboard Layout=Alt+Shift,Meta+Alt+K,Switch to Next Keyboard Layout
 _k_friendly_name=Keyboard Layout Switcher
 
 [feishin]
@@ -36,7 +37,7 @@ push_to_talk=none,none,Push to talk
 [ksmserver]
 Halt Without Confirmation=none,none,Shut Down Without Confirmation
 Lock Session=Meta+Esc,Screensaver\tMeta+L,Lock Session
-Log Out=none,Ctrl+Alt+Del,Show Logout Screen
+Log Out=Ctrl+Alt+Del,Ctrl+Alt+Del,Show Logout Screen
 Log Out Without Confirmation=none,none,Log Out Without Confirmation
 LogOut=none,none,Log Out
 Reboot=none,none,Reboot
@@ -82,6 +83,7 @@ KZones: Move active window to zone 7=Ctrl+Alt+Num+7,none,KZones: Move active win
 KZones: Move active window to zone 8=Ctrl+Alt+Num+8,none,KZones: Move active window to zone 8
 KZones: Move active window to zone 9=Ctrl+Alt+Num+9,none,KZones: Move active window to zone 9
 KZones: Move active window up=Meta+Up,none,KZones: Move active window up
+KZones: Restore active window=Meta+Backspace,none,KZones: Restore active window
 KZones: Snap active window=Meta+Shift+Space,none,KZones: Snap active window
 KZones: Snap all windows=Meta+Space,none,KZones: Snap all windows
 KZones: Switch to next window in current zone=Ctrl+Alt+Up,none,KZones: Switch to next window in current zone
@@ -150,12 +152,12 @@ Switch to Screen to the Right=none,none,Switch to Screen to the Right
 Toggle Night Color=none,none,Suspend/Resume Night Light
 Toggle Show Compositing=none,none,Toggle “Show Compositing” effect
 Toggle Window Raise/Lower=none,none,Toggle Window Raise/Lower
-Walk Through Windows=Meta+Tab,Alt+Tab\tMeta+Tab,Walk Through Windows
-Walk Through Windows (Reverse)=Meta+Shift+Tab,Alt+Shift+Tab\tMeta+Shift+Tab,Walk Through Windows (Reverse)
+Walk Through Windows=Alt+Tab\tMeta+Tab,Alt+Tab\tMeta+Tab,Walk Through Windows
+Walk Through Windows (Reverse)=Alt+Shift+Tab\tMeta+Shift+Tab,Alt+Shift+Tab\tMeta+Shift+Tab,Walk Through Windows (Reverse)
 Walk Through Windows Alternative=none,none,Walk Through Windows Alternative
 Walk Through Windows Alternative (Reverse)=none,none,Walk Through Windows Alternative (Reverse)
-Walk Through Windows of Current Application=Meta+`,Alt+`\tMeta+`,Walk Through Windows of Current Application
-Walk Through Windows of Current Application (Reverse)=Meta+~,Alt+~\tMeta+~,Walk Through Windows of Current Application (Reverse)
+Walk Through Windows of Current Application=Alt+`\tMeta+`,Alt+`\tMeta+`,Walk Through Windows of Current Application
+Walk Through Windows of Current Application (Reverse)=Alt+~\tMeta+~,Alt+~\tMeta+~,Walk Through Windows of Current Application (Reverse)
 Walk Through Windows of Current Application Alternative=none,none,Walk Through Windows of Current Application Alternative
 Walk Through Windows of Current Application Alternative (Reverse)=none,none,Walk Through Windows of Current Application Alternative (Reverse)
 Window Above Other Windows=none,none,Keep Window Above Others
@@ -169,10 +171,10 @@ Window Fullscreen=none,none,Make Window Fullscreen
 Window Grow Horizontal=none,none,Expand Window Horizontally
 Window Grow Vertical=none,none,Expand Window Vertically
 Window Lower=none,none,Lower Window
-Window Maximize=F11,Meta+PgUp,Maximize Window
+Window Maximize=Meta+PgUp,Meta+PgUp,Maximize Window
 Window Maximize Horizontal=none,none,Maximize Window Horizontally
 Window Maximize Vertical=none,none,Maximize Window Vertically
-Window Minimize=F10,Meta+PgDown,Minimize Window
+Window Minimize=Meta+PgDown,Meta+PgDown,Minimize Window
 Window Move=none,none,Move Window
 Window Move Center=none,none,Move Window to the Center
 Window No Border=none,none,Toggle Window Titlebar and Frame
@@ -200,7 +202,7 @@ Window Quick Tile Top Left=none,none,Quick Tile Window to the Top Left
 Window Quick Tile Top Right=none,none,Quick Tile Window to the Top Right
 Window Raise=none,none,Raise Window
 Window Resize=none,none,Resize Window
-Window Restore=Meta+Backspace,Meta+Backspace,Restore Window
+Window Restore=none,Meta+Backspace,Restore Window
 Window Shrink Horizontal=none,none,Shrink Window Horizontally
 Window Shrink Vertical=none,none,Shrink Window Vertically
 Window to Desktop 1=none,none,Window to Desktop 1
@@ -247,33 +249,33 @@ view_zoom_in=Meta++\tMeta+=,Meta++\tMeta+=,Zoom In
 view_zoom_out=Meta+-,Meta+-,Zoom Out
 
 [kwin][$InverseAction]
-Cycle Overview=Cycle Overview Opposite
+Cycle Overview Opposite=Cycle Overview
 Increase Opacity=Decrease Opacity
 MoveZoomRight=MoveZoomLeft
 MoveZoomUp=MoveZoomDown
 Switch One Desktop Up=Switch One Desktop Down
 Switch One Desktop to the Left=Switch One Desktop to the Right
-Switch Window Right=Switch Window Left
+Switch Window Left=Switch Window Right
 Switch Window Up=Switch Window Down
+Switch to Next Screen=Switch to Previous Screen
 Switch to Previous Desktop=Switch to Next Desktop
-Switch to Previous Screen=Switch to Next Screen
-Switch to Screen Above=Switch to Screen Below
+Switch to Screen Below=Switch to Screen Above
 Switch to Screen to the Left=Switch to Screen to the Right
 Walk Through Windows (Reverse)=Walk Through Windows
 Walk Through Windows Alternative=Walk Through Windows Alternative (Reverse)
 Walk Through Windows of Current Application (Reverse)=Walk Through Windows of Current Application
 Walk Through Windows of Current Application Alternative (Reverse)=Walk Through Windows of Current Application Alternative
-Window Grow Horizontal=Window Shrink Horizontal
-Window Grow Vertical=Window Shrink Vertical
 Window Lower=Window Raise
-Window One Desktop Down=Window One Desktop Up
+Window One Desktop Up=Window One Desktop Down
 Window One Desktop to the Right=Window One Desktop to the Left
 Window One Screen Down=Window One Screen Up
 Window One Screen to the Right=Window One Screen to the Left
-Window Pack Left=Window Pack Right
-Window Pack Up=Window Pack Down
-Window to Next Screen=Window to Previous Screen
+Window Pack Down=Window Pack Up
+Window Pack Right=Window Pack Left
+Window Shrink Horizontal=Window Grow Horizontal
+Window Shrink Vertical=Window Grow Vertical
 Window to Previous Desktop=Window to Next Desktop
+Window to Previous Screen=Window to Next Screen
 view_zoom_out=view_zoom_in
 
 [mediacontrol]
@@ -310,7 +312,7 @@ powerProfile=Battery\tMeta+B,Battery\tMeta+B,Switch Power Profile
 [plasmashell]
 Slideshow Wallpaper Next Image=none,none,Next Wallpaper Image
 _k_friendly_name=plasmashell
-activate application launcher=Meta,Meta\tAlt+F1,Activate Application Launcher
+activate application launcher=Meta\tAlt+F1,Meta\tAlt+F1,Activate Application Launcher
 activate next task manager entry=Meta+Ctrl+PgDown,Meta+Ctrl+PgDown,Activate Next Task Manager Entry
 activate previous task manager entry=Meta+Ctrl+PgUp,Meta+Ctrl+PgUp,Activate Previous Task Manager Entry
 activate task manager entry 1=Alt+1,Meta+1,Activate Task Manager Entry 1
@@ -329,7 +331,7 @@ activate widget 40=none,none,Activate Minimize All Windows Widget
 activate widget 50=none,none,Activate Pager Widget
 clear history=none,none,Clear Notification History
 clear-history=none,none,Clear Clipboard History
-clipboard_action=Meta+Ctrl+X,none,Toggle Automatic Popping Up of Action Menu
+clipboard_action=none,none,Toggle Automatic Popping Up of Action Menu
 cycle-panels=Meta+Alt+P,Meta+Alt+P,Move keyboard focus between panels
 cycleNextAction=none,none,Next History Item
 cyclePrevAction=none,none,Previous History Item
@@ -347,9 +349,6 @@ switch to next activity=none,none,Switch to Next Activity
 switch to previous activity=none,none,Switch to Previous Activity
 toggle do not disturb=none,none,Toggle do not disturb
 
-[services][kitty.desktop]
-_launch=Meta+T
-
 [services][maid-runner.desktop]
 _launch=Alt+Space
 
@@ -358,6 +357,9 @@ _launch=none
 
 [services][org.kde.krunner.desktop]
 RunClipboard=none
+_launch=none
+
+[services][org.kde.plasma-systemmonitor.desktop]
 _launch=none
 
 [services][org.kde.plasma.emojier.desktop]

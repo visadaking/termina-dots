@@ -1,7 +1,7 @@
 [Desktop Entry]
 Categories=Network;InstantMessaging;Chat;
 Comment=Alternative Discord client with Vencord built-in
-Exec=vesktop %U
+Exec=flatpak run dev.vencord.Vesktop %U
 GenericName=Internet Messenger
 Icon=vesktop
 Keywords=discord;vencord;electron;chat;
