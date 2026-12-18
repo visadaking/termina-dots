@@ -81,6 +81,7 @@ format = "[ $symbol ]($style)"
 disabled = false
 
 [os.symbols]
+Bazzite = "󰣛"
 Windows = "󰍲"
 Ubuntu = "󰕈"
 SUSE = ""
