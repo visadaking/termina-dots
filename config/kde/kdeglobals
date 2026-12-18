@@ -135,7 +135,7 @@ ForegroundVisited=187,154,247
 [General]
 AccentColor=92,185,174
 BrowserApplication=brave-browser.desktop
-ColorScheme=Termina
+ColorSchemeHash=97ba4887cd3070d78853118bc47e48631f53bd9e
 TerminalApplication=kitty
 TerminalService=kitty.desktop
 
