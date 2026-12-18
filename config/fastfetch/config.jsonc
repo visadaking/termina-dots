@@ -103,9 +103,16 @@
     },
     {
       "type": "command",
-      "key": "└ 󰔚 Uptime",
+      "key": "├ 󰔚 Uptime",
       "keyColor": "blue",
       "text": "s=$(cut -d. -f1 /proc/uptime); d=$((s/86400)); h=$(((s%86400)/3600)); if [ \"$d\" -ge 1 ]; then if [ \"$d\" -eq 1 ]; then echo \"1 day\"; else echo \"$d days\"; fi; else if [ \"$h\" -eq 1 ]; then echo \"1 hour\"; else echo \"$h hours\"; fi; fi"
+    },
+    {
+      "type": "disk",
+      "key": "└ 󰃭 OS Age",
+      "keyColor": "blue",
+      "folders": "/var/home",
+      "format": "{create-time:10} [{days} days]"
     }
   ]
 }
