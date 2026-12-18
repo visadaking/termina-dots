@@ -1,0 +1,101 @@
+{
+  "proxy": "",
+  "disable_ai": true,
+  "vim_mode": true,
+  "auto_install_extensions": {
+    "nix": true,
+    "tokyo-night": true,
+    "toml": true
+  },
+  "auto_update": false,
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000
+    }
+  },
+  "buffer_font_fallbacks": [
+    "JetBrains Mono"
+  ],
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_features": {
+    "calt": true
+  },
+  "buffer_font_size": 14,
+  "cursor_blink": false,
+  "ensure_final_newline_on_save": true,
+  "format_on_save": "on",
+  "git": {
+    "date_format": "locale",
+    "inline_blame": {
+      "enabled": false
+    }
+  },
+  "inlay_hints": {
+    "enabled": true
+  },
+  "relative_line_numbers": "enabled",
+  "remove_trailing_whitespace_on_save": true,
+  "scroll_beyond_last_line": "off",
+  "show_whitespaces": "selection",
+  "soft_wrap": "none",
+  "tab_size": 2,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "terminal": {
+    "blinking": "off",
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 14,
+    "shell": {
+      "program": "zsh"
+    },
+    "copy_on_select": true,
+    "dock": "bottom"
+  },
+  "theme": {
+    "dark": "Tokyo Night Storm",
+    "light": "Tokyo Night Light",
+    "mode": "dark"
+  },
+  "ui_font_size": 16,
+  "vertical_scroll_margin": 8,
+  "collaboration_panel": {
+    "button": false
+  },
+  "current_line_highlight": "all",
+  "file_finder": {
+    "modal_max_width": "large"
+  },
+  "gutter": {
+    "fold_indicator": true,
+    "line_numbers": true
+  },
+  "hard_tabs": false,
+  "indent_guides": {
+    "coloring": "indent_aware",
+    "enabled": true
+  },
+  "notification_panel": {
+    "button": false
+  },
+  "outline_panel": {
+    "dock": "right"
+  },
+  "preferred_line_length": 100,
+  "project_panel": {
+    "default_width": 280,
+    "dock": "left",
+    "file_icons": true,
+    "folder_icons": true,
+    "indent_size": 14
+  },
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false
+  },
+  "toolbar": {
+    "breadcrumbs": true,
+    "quick_actions": true
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "bindings": {
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem"
+    },
+    "context": "Pane"
+  },
+  {
+    "bindings": {
+      "ctrl-`": "terminal_panel::ToggleFocus",
+      "ctrl-b": "workspace::ToggleLeftDock",
+      "ctrl-p": "file_finder::Toggle",
+      "ctrl-shift-e": "project_panel::ToggleFocus",
+      "ctrl-shift-f": "pane::DeploySearch"
+    },
+    "context": "Workspace"
+  }
+]

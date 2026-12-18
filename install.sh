@@ -569,6 +569,8 @@ install_path "$SCRIPT_DIR/config/fastfetch/config.jsonc" "$HOME/.config/fastfetc
 install_path "$SCRIPT_DIR/wallpapers/fastfetch-logo.jpg" "$HOME/.config/fastfetch/fastfetch-logo.jpg"
 install_path "$SCRIPT_DIR/config/MangoHud/MangoHud.conf" "$HOME/.config/MangoHud/MangoHud.conf"
 install_path "$SCRIPT_DIR/config/environment.d/99-proton-fsr4.conf" "$HOME/.config/environment.d/99-proton-fsr4.conf"
+install_path "$SCRIPT_DIR/config/zed/settings.json" "$HOME/.config/zed/settings.json"
+install_path "$SCRIPT_DIR/config/zed/keymap.json" "$HOME/.config/zed/keymap.json"
 install_path "$SCRIPT_DIR/config/sunshine-screen.conf" "$HOME/.config/sunshine-screen.conf"
 install_path "$SCRIPT_DIR/gtk/Termina" "$HOME/.local/share/themes/Termina"
 install_path "$SCRIPT_DIR/cursors/Termina-Morning" "$HOME/.local/share/icons/Termina-Morning"
