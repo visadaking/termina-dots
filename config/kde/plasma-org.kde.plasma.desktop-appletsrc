@@ -62,6 +62,7 @@ applicationsDisplay=0
 compactMode=true
 favoritesPortedToKAstats=true
 highlightNewlyInstalledApps=false
+icon=bazzite-logo-icon
 limitDepth=true
 showRecentApps=false
 showRecentDocs=false
