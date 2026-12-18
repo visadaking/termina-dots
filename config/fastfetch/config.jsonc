@@ -112,7 +112,7 @@
       "key": "└ 󰃭 OS Age",
       "keyColor": "blue",
       "folders": "/var/home",
-      "format": "{create-time:10} [{days} days]"
+      "format": "{days} days"
     }
   ]
 }
