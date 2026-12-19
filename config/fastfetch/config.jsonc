@@ -1,8 +1,15 @@
 {
   "logo": {
-    "type": "kitty",
-    "source": "~/.config/fastfetch/fastfetch-logo.jpg",
-    "width": 63,
+    "type": "file",
+    "source": "~/.config/fastfetch/logo.txt",
+    "color": {
+      "1": "94",
+      "2": "47",
+      "3": "95",
+      "4": "0",
+      "5": "8",
+      "6": "55"
+    },
     "padding": {
       "top": 1,
       "left": 2
@@ -21,7 +28,8 @@
       "format": "{user-name}@{host-name}",
       "color": {
         "user": "blue",
-        "host": "cyan"
+        "at": "white",
+        "host": "magenta"
       }
     },
     "break",
@@ -39,12 +47,6 @@
       "type": "kernel",
       "key": "├ 󰒋 Kernel",
       "keyColor": "blue"
-    },
-    {
-      "type": "initsystem",
-      "key": "├ 󰜉 Init",
-      "keyColor": "blue",
-      "format": "{name}"
     },
     {
       "type": "de",

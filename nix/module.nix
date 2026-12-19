@@ -143,7 +143,7 @@ in
       (lib.mkIf cfg.starship.enable { "starship.toml".source = src + "/config/starship/starship.toml"; })
       (lib.mkIf cfg.fastfetch.enable {
         "fastfetch/config.jsonc".source = src + "/config/fastfetch/config.jsonc";
-        "fastfetch/fastfetch-logo.jpg".source = src + "/wallpapers/fastfetch-logo.jpg";
+        "fastfetch/logo.txt".source = src + "/config/fastfetch/logo.txt";
       })
       (lib.mkIf cfg.mangohud.enable {
         "MangoHud/MangoHud.conf".source = src + "/config/MangoHud/MangoHud.conf";
@@ -198,7 +198,7 @@ in
       (lib.mkIf cfg.wallpapers.enable (
         lib.mapAttrs' (
           name: _: lib.nameValuePair "Pictures/Wallpapers/${name}" { source = src + "/wallpapers/${name}"; }
-        ) (lib.filterAttrs (name: _: name != "fastfetch-logo.jpg") (builtins.readDir (src + "/wallpapers")))
+        ) (builtins.readDir (src + "/wallpapers"))
       ))
       (lib.mkIf (cfg.vesktop.enable && cfg.vesktop.flatpak) {
         ".var/app/dev.vencord.Vesktop/config/vesktop/settings.json".source =

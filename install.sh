@@ -79,6 +79,15 @@ install_dir_contents() {
   done
 }
 
+# fastfetch uses the official Bazzite D-pad ASCII logo, resampled from the
+# system 37x19 grid to 44x19 columns so it stays square with Maple Mono NF's
+# 0.6em x 1.32em cell aspect. Color slots 1-6 map to the terminal palette.
+install_fastfetch_ascii_logo() {
+  local ff_dir="$HOME/.config/fastfetch"
+  mkdir -p -- "$ff_dir"
+  install_path "$SCRIPT_DIR/config/fastfetch/logo.txt" "$ff_dir/logo.txt"
+}
+
 install_system_file() {
   local src="$1" dst="$2"
   [ -e "$src" ] || { warn "missing source: $src"; return 0; }
@@ -565,7 +574,7 @@ install_path "$SCRIPT_DIR/config/kitty/kitty.conf" "$HOME/.config/kitty/kitty.co
 install_dir_contents "$SCRIPT_DIR/config/kitty/themes" "$HOME/.config/kitty/themes"
 install_path "$SCRIPT_DIR/config/starship/starship.toml" "$HOME/.config/starship.toml"
 install_path "$SCRIPT_DIR/config/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
-install_path "$SCRIPT_DIR/wallpapers/fastfetch-logo.jpg" "$HOME/.config/fastfetch/fastfetch-logo.jpg"
+install_fastfetch_ascii_logo
 install_path "$SCRIPT_DIR/config/MangoHud/MangoHud.conf" "$HOME/.config/MangoHud/MangoHud.conf"
 install_path "$SCRIPT_DIR/config/environment.d/99-proton-fsr4.conf" "$HOME/.config/environment.d/99-proton-fsr4.conf"
 install_path "$SCRIPT_DIR/config/zed/settings.json" "$HOME/.config/zed/settings.json"
@@ -649,10 +658,8 @@ install_dir_contents "$SCRIPT_DIR/plasma/color-schemes" "$HOME/.local/share/colo
 install_path "$SCRIPT_DIR/plasma/desktoptheme/termina" "$HOME/.local/share/plasma/desktoptheme/termina"
 install_path "$SCRIPT_DIR/assets/sounds/modern-minimal-ui-sounds" "$HOME/.local/share/sounds/modern-minimal-ui-sounds"
 install_dir_contents "$SCRIPT_DIR/config/plasma-systemmonitor" "$HOME/.local/share/plasma-systemmonitor"
-# fastfetch-logo.jpg lives in wallpapers/ but is the fastfetch logo, not a wallpaper.
 for wallpaper in "$SCRIPT_DIR/wallpapers"/*; do
   [ -e "$wallpaper" ] || continue
-  [ "$(basename -- "$wallpaper")" = "fastfetch-logo.jpg" ] && continue
   install_path "$wallpaper" "$HOME/Pictures/Wallpapers/$(basename -- "$wallpaper")"
 done
 
