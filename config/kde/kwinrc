@@ -1,7 +1,7 @@
 [Desktops]
 Id_1=3d93a4d7-5018-4d9e-aa90-b8dc15376ef3
 Id_2=845532fd-e0dc-4c1d-b6d9-85ea1242e0d3
-Id_3=20f95a1b-93a4-4efd-acb5-21e2379f5fc4
+Id_3=cab04801-849a-4789-a2d5-920aef185bbf
 Name_3=undefined
 Number=3
 Rows=2
@@ -29,12 +29,25 @@ enableZoneOverlay=true
 enableZoneSelector=true
 layoutsJson=[{"name":"Halves","padding":6,"zones":[{"height":100,"width":50,"x":0,"y":0},{"height":100,"width":50,"x":50,"y":0}]},{"name":"1/3-2/3","padding":6,"zones":[{"height":100,"width":33.33,"x":0,"y":0},{"height":100,"width":66.67,"x":33.33,"y":0}]},{"name":"Equal Thirds","padding":6,"zones":[{"height":100,"width":33.33,"x":0,"y":0},{"height":100,"width":33.33,"x":33.33,"y":0},{"height":100,"width":33.34,"x":66.66,"y":0}]}]
 rememberWindowGeometries=true
+trackLayoutPerDesktop=true
+
+[Tiling][08b68364-dae2-4416-bc59-5ff607903d97][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][12e9a474-d627-412e-aa34-944b8cb2d6fa][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][12e9a474-d627-412e-aa34-944b8cb2d6fa][f9df4c0a-cd73-43c0-929a-e02adf919df0]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][13015f76-fac1-46e2-87be-bc50ded08590][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][13de53fa-438b-4d1f-a1c0-52cabc9a2ad1][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -46,11 +59,23 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][29e58cae-a611-489c-9d00-3b50727fc06d][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][3190ad21-d4af-4735-9d06-173322e93253][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][3190ad21-d4af-4735-9d06-173322e93253][f9df4c0a-cd73-43c0-929a-e02adf919df0]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][353013bd-3d25-4ab0-af3a-57a00dc0142a][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][3d93a4d7-5018-4d9e-aa90-b8dc15376ef3][]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -66,6 +91,30 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][49171fbd-f1c3-41fa-9480-1a563d4d325c][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][492909d3-62cb-4e57-9668-758e5281cd56][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][4d54c458-3e89-4dcf-982d-65d50a3cbb08][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][4df6ec7d-7637-4633-b68b-cdcfa95d5b5a][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][5dc624de-68c3-48dc-830b-dd878357be93][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][845532fd-e0dc-4c1d-b6d9-85ea1242e0d3][]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][845532fd-e0dc-4c1d-b6d9-85ea1242e0d3][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -75,6 +124,30 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][954235ff-dc6d-40f5-a0c2-c88339006973][f9df4c0a-cd73-43c0-929a-e02adf919df0]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][9b5719f2-f5a0-4af8-a32c-dd54c5d2a7a1][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][a203b9ff-b850-4cb8-8543-c5e51173b2a3][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][cab04801-849a-4789-a2d5-920aef185bbf][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][d3e3c9f2-53b1-45d4-8269-589e146a5849][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][f3b87d9f-64d7-4955-b5b8-6f4a7ad79d88][]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][f3b87d9f-64d7-4955-b5b8-6f4a7ad79d88][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 

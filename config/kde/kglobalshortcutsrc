@@ -7,7 +7,7 @@ switch-to-activity-e64f5ec7-02c1-4b64-9616-b03da7a57b2f=none,none,Switch to acti
 [KDE Keyboard Layout Switcher]
 Switch keyboard layout to English (US)=none,none,Switch keyboard layout to English (US)
 Switch keyboard layout to Hebrew=none,none,Switch keyboard layout to Hebrew
-Switch to Last-Used Keyboard Layout=Meta+Alt+L,Meta+Alt+L,Switch to Last-Used Keyboard Layout
+Switch to Last-Used Keyboard Layout=none,Meta+Alt+L,Switch to Last-Used Keyboard Layout
 Switch to Next Keyboard Layout=Alt+Shift,Meta+Alt+K,Switch to Next Keyboard Layout
 _k_friendly_name=Keyboard Layout Switcher
 
@@ -37,7 +37,7 @@ push_to_talk=none,none,Push to talk
 [ksmserver]
 Halt Without Confirmation=none,none,Shut Down Without Confirmation
 Lock Session=Meta+Esc,Screensaver\tMeta+L,Lock Session
-Log Out=Ctrl+Alt+Del,Ctrl+Alt+Del,Show Logout Screen
+Log Out=none,Ctrl+Alt+Del,Show Logout Screen
 Log Out Without Confirmation=none,none,Log Out Without Confirmation
 LogOut=none,none,Log Out
 Reboot=none,none,Reboot
@@ -55,7 +55,7 @@ Expose=Ctrl+F9\tMeta+F9,Ctrl+F9\tMeta+F9,Toggle Present Windows (Current desktop
 ExposeAll=Launch (C)\tCtrl+F10\tMeta+F10,Launch (C)\tCtrl+F10\tMeta+F10,Toggle Present Windows (All desktops)
 ExposeClass=Ctrl+F7\tMeta+F7,Ctrl+F7\tMeta+F7,Toggle Present Windows (Window class)
 ExposeClassCurrentDesktop=none,none,Toggle Present Windows (Window class on current desktop)
-Grid View=Meta+G,Meta+G,Toggle Grid View
+Grid View=Meta+W,Meta+G,Toggle Grid View
 Increase Opacity=none,none,Increase Opacity of Active Window by 5%
 KZones: Activate layout 1=Meta+Num+1,none,KZones: Activate layout 1
 KZones: Activate layout 2=Meta+Num+2,none,KZones: Activate layout 2
@@ -97,7 +97,7 @@ MoveZoomDown=none,none,Move Zoomed Area Downwards
 MoveZoomLeft=none,none,Move Zoomed Area to Left
 MoveZoomRight=none,none,Move Zoomed Area to Right
 MoveZoomUp=none,none,Move Zoomed Area Upwards
-Overview=Meta+W,Meta+W,Toggle Overview
+Overview=none,Meta+W,Toggle Overview
 Setup Window Shortcut=none,none,Setup Window Shortcut
 Show Desktop=Meta+D,Meta+D,Peek at Desktop
 Switch One Desktop Down=Meta+Ctrl+Down,Meta+Ctrl+Down,Switch One Desktop Down
@@ -130,9 +130,9 @@ Switch to Desktop 3=Meta+3,Ctrl+F3\tMeta+F3,Switch to Desktop 3
 Switch to Desktop 4=Meta+4,Ctrl+F4\tMeta+F4,Switch to Desktop 4
 Switch to Desktop 5=Meta+5,none,Switch to Desktop 5
 Switch to Desktop 6=Meta+6,none,Switch to Desktop 6
-Switch to Desktop 7=none,none,Switch to Desktop 7
-Switch to Desktop 8=none,none,Switch to Desktop 8
-Switch to Desktop 9=none,none,Switch to Desktop 9
+Switch to Desktop 7=Meta+7,none,Switch to Desktop 7
+Switch to Desktop 8=Meta+8,none,Switch to Desktop 8
+Switch to Desktop 9=Meta+9,none,Switch to Desktop 9
 Switch to Next Desktop=none,none,Switch to Next Desktop
 Switch to Next Screen=none,none,Switch to Next Screen
 Switch to Previous Desktop=none,none,Switch to Previous Desktop
@@ -171,10 +171,10 @@ Window Fullscreen=none,none,Make Window Fullscreen
 Window Grow Horizontal=none,none,Expand Window Horizontally
 Window Grow Vertical=none,none,Expand Window Vertically
 Window Lower=none,none,Lower Window
-Window Maximize=Meta+PgUp,Meta+PgUp,Maximize Window
+Window Maximize=F11,Meta+PgUp,Maximize Window
 Window Maximize Horizontal=none,none,Maximize Window Horizontally
 Window Maximize Vertical=none,none,Maximize Window Vertically
-Window Minimize=Meta+PgDown,Meta+PgDown,Minimize Window
+Window Minimize=F10,Meta+PgDown,Minimize Window
 Window Move=none,none,Move Window
 Window Move Center=none,none,Move Window to the Center
 Window No Border=none,none,Toggle Window Titlebar and Frame
@@ -250,33 +250,33 @@ view_zoom_out=Meta+-,Meta+-,Zoom Out
 
 [kwin][$InverseAction]
 Cycle Overview=Cycle Overview Opposite
-Increase Opacity=Decrease Opacity
+Decrease Opacity=Increase Opacity
 MoveZoomLeft=MoveZoomRight
 MoveZoomUp=MoveZoomDown
-Switch One Desktop Up=Switch One Desktop Down
-Switch One Desktop to the Right=Switch One Desktop to the Left
-Switch Window Left=Switch Window Right
-Switch Window Up=Switch Window Down
-Switch to Previous Desktop=Switch to Next Desktop
-Switch to Previous Screen=Switch to Next Screen
-Switch to Screen Below=Switch to Screen Above
-Switch to Screen to the Left=Switch to Screen to the Right
-Walk Through Windows=Walk Through Windows (Reverse)
-Walk Through Windows Alternative=Walk Through Windows Alternative (Reverse)
-Walk Through Windows of Current Application=Walk Through Windows of Current Application (Reverse)
-Walk Through Windows of Current Application Alternative (Reverse)=Walk Through Windows of Current Application Alternative
-Window Grow Vertical=Window Shrink Vertical
+Switch One Desktop Down=Switch One Desktop Up
+Switch One Desktop to the Left=Switch One Desktop to the Right
+Switch Window Down=Switch Window Up
+Switch Window Right=Switch Window Left
+Switch to Next Desktop=Switch to Previous Desktop
+Switch to Next Screen=Switch to Previous Screen
+Switch to Screen Above=Switch to Screen Below
+Switch to Screen to the Right=Switch to Screen to the Left
+Walk Through Windows (Reverse)=Walk Through Windows
+Walk Through Windows Alternative (Reverse)=Walk Through Windows Alternative
+Walk Through Windows of Current Application (Reverse)=Walk Through Windows of Current Application
+Walk Through Windows of Current Application Alternative=Walk Through Windows of Current Application Alternative (Reverse)
+Window Lower=Window Raise
 Window One Desktop Up=Window One Desktop Down
-Window One Desktop to the Left=Window One Desktop to the Right
+Window One Desktop to the Right=Window One Desktop to the Left
 Window One Screen Up=Window One Screen Down
-Window One Screen to the Left=Window One Screen to the Right
+Window One Screen to the Right=Window One Screen to the Left
 Window Pack Down=Window Pack Up
-Window Pack Right=Window Pack Left
-Window Raise=Window Lower
+Window Pack Left=Window Pack Right
 Window Shrink Horizontal=Window Grow Horizontal
+Window Shrink Vertical=Window Grow Vertical
 Window to Next Screen=Window to Previous Screen
 Window to Previous Desktop=Window to Next Desktop
-view_zoom_in=view_zoom_out
+view_zoom_out=view_zoom_in
 
 [mediacontrol]
 _k_friendly_name=Media Controller
@@ -292,6 +292,13 @@ seekbackwardmedialong=none,none,Media playback seek backward 30s
 seekforwardmedia=Media Fast Forward,Media Fast Forward,Media playback seek forward 5s
 seekforwardmedialong=none,none,Media playback seek forward 30s
 stopmedia=Media Stop,Media Stop,Stop media playback
+
+[org.jeffvli.feishin]
+65912DD6C23B7EE97AB8017B61C28D12-MediaPlayPause=none,Media Play,feishin shortcut: MediaPlayPause
+B81B5FC1E5AFAC5A732ED0F0D3AE85A0-MediaStop=none,Media Stop,feishin shortcut: MediaStop
+E4F6ABD965544A3671A379878C180294-MediaPrevTrack=none,Media Previous,feishin shortcut: MediaPrevTrack
+ED7E8869EE23A66A09EEA39F4FC19DA8-MediaNextTrack=none,Media Next,feishin shortcut: MediaNextTrack
+_k_friendly_name=Feishin
 
 [org_kde_powerdevil]
 Decrease Keyboard Brightness=Keyboard Brightness Down,Keyboard Brightness Down,Decrease Keyboard Brightness
@@ -359,6 +366,9 @@ _launch=none
 RunClipboard=none
 _launch=none
 
+[services][org.kde.kscreen.desktop]
+ShowOSD=none
+
 [services][org.kde.plasma-systemmonitor.desktop]
 _launch=none
 
@@ -374,3 +384,8 @@ FullScreenScreenShot=none
 RectangularRegionScreenShot=none
 WindowUnderCursorScreenShot=none
 _launch=Ctrl+Shift+X
+
+[services][org.kde.touchpadshortcuts.desktop]
+DisableTouchpad=none
+EnableTouchpad=none
+ToggleTouchpad=none

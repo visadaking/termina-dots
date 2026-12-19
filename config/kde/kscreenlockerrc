@@ -13,3 +13,4 @@ showMediaControls=false
 
 [Greeter][Wallpaper][org.kde.image][General]
 Image=file:///home/visa/Pictures/LockScreen/wallhaven-d829jj.png
+PreviewImage=null
