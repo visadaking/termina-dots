@@ -39,7 +39,7 @@ plugin=org.kde.plasma.kicker
 
 [Containments][2][Applets][38][Configuration]
 popupHeight=395
-popupWidth=366
+popupWidth=677
 
 [Containments][2][Applets][38][Configuration][ConfigDialog]
 DialogHeight=630
@@ -176,7 +176,7 @@ immutability=1
 lastScreen=0
 location=0
 plugin=org.kde.plasma.folder
-wallpaperplugin=org.kde.image
+wallpaperplugin=org.kde.slideshow
 
 [Containments][42][ConfigDialog]
 DialogHeight=811
@@ -192,6 +192,11 @@ sortMode=-1
 [Containments][42][Wallpaper][org.kde.image][General]
 Image=file:///var/home/visa/Pictures/Wallpapers/huntsman-dmitry-petuhov.jpg
 SlidePaths=/usr/share/wallpapers/
+
+[Containments][42][Wallpaper][org.kde.slideshow][General]
+Image=file:///var/home/visa/termina-dots/wallpapers/huntsman-dmitry-petuhov.jpg
+SlidePaths=/var/home/visa/Pictures/Wallpapers/
+UncheckedSlides=/var/home/visa/Pictures/Wallpapers/fastfetch-logo.jpg,/var/home/visa/termina-dots/wallpapers/ergo-proxy-ne782l-2500x1406.jpg
 
 [ScreenMapping]
 itemsOnDisabledScreens=
