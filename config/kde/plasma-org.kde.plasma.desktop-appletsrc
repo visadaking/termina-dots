@@ -29,19 +29,6 @@ showDate=false
 DialogHeight=630
 DialogWidth=810
 
-[Containments][2][Applets][33]
-immutability=1
-plugin=org.kde.plasma.pager
-transient=true
-
-[Containments][2][Applets][33][Configuration][ConfigDialog]
-DialogHeight=630
-DialogWidth=810
-
-[Containments][2][Applets][33][Configuration][General]
-currentDesktopSelected=ShowDesktop
-showWindowOutlines=false
-
 [Containments][2][Applets][36]
 immutability=1
 plugin=org.kde.plasma.marginsseparator
@@ -203,7 +190,7 @@ positions={"1920x1080":["10","20","desktop:/audacity.desktop","2","1","desktop:/
 sortMode=-1
 
 [Containments][42][Wallpaper][org.kde.image][General]
-Image=file:///var/home/visa/Pictures/Wallpapers/termina-2-slytherin-anime.jpg
+Image=file:///var/home/visa/Pictures/Wallpapers/huntsman-dmitry-petuhov.jpg
 SlidePaths=/usr/share/wallpapers/
 
 [ScreenMapping]
