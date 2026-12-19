@@ -583,6 +583,9 @@ install_path "$SCRIPT_DIR/config/sunshine-screen.conf" "$HOME/.config/sunshine-s
 install_path "$SCRIPT_DIR/gtk/Termina" "$HOME/.local/share/themes/Termina"
 install_path "$SCRIPT_DIR/cursors/Termina-Morning" "$HOME/.local/share/icons/Termina-Morning"
 install_path "$SCRIPT_DIR/cursors/Termina-Night" "$HOME/.local/share/icons/Termina-Night"
+# KDE's Pointers KCM scans ~/.icons; keep symlinks there too so Termina shows up.
+install_path "$SCRIPT_DIR/cursors/Termina-Morning" "$HOME/.icons/Termina-Morning"
+install_path "$SCRIPT_DIR/cursors/Termina-Night" "$HOME/.icons/Termina-Night"
 install_path "$SCRIPT_DIR/config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
 install_path "$SCRIPT_DIR/config/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
 
