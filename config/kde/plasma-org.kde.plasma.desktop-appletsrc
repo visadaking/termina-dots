@@ -39,7 +39,7 @@ plugin=org.kde.plasma.kicker
 
 [Containments][2][Applets][38][Configuration]
 popupHeight=395
-popupWidth=312
+popupWidth=366
 
 [Containments][2][Applets][38][Configuration][ConfigDialog]
 DialogHeight=630
@@ -60,7 +60,7 @@ immutability=1
 plugin=com.local.btearbuds
 
 [Containments][2][Applets][39][Configuration]
-popupHeight=188
+popupHeight=207
 popupWidth=396
 
 [Containments][2][Applets][39][Configuration][ConfigDialog]
@@ -190,9 +190,9 @@ positions={"1920x1080":["10","20","desktop:/org.qbittorrent.qBittorrent.desktop"
 sortMode=-1
 
 [Containments][42][Wallpaper][org.kde.image][General]
-Image=file:///var/home/visa/Pictures/Wallpapers/wallhaven-mlz8wm.jpg
+Image=file:///var/home/visa/Pictures/Wallpapers/huntsman-dmitry-petuhov.jpg
 SlidePaths=/usr/share/wallpapers/
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/com.spotify.Client.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games ,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS Studio,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/steam.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.telegram.desktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/trash,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/programs,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/dev.vencord.Vesktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Brave,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.qbittorrent.qBittorrent.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/audacity.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f
+screenMapping=desktop:/com.spotify.Client.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS Studio,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/steam.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/programs,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/dev.vencord.Vesktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games ,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.qbittorrent.qBittorrent.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/audacity.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/trash,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.telegram.desktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Brave,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f
