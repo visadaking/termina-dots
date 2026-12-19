@@ -594,6 +594,7 @@ install_path "$SCRIPT_DIR/config/kde/kcminputrc" "$HOME/.config/kcminputrc"
 install_path "$SCRIPT_DIR/config/kde/kscreenlockerrc" "$HOME/.config/kscreenlockerrc"
 install_path "$SCRIPT_DIR/config/kde/kwinrc" "$HOME/.config/kwinrc"
 install_path "$SCRIPT_DIR/config/kde/plasma-org.kde.plasma.desktop-appletsrc" "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+install_path "$SCRIPT_DIR/config/kwin/tabbox/org.kde.windowsmodern.alttab" "$HOME/.local/share/kwin/tabbox/org.kde.windowsmodern.alttab"
 
 # The panel layout points the launcher button at the NixOS snowflake. On other
 # distros swap in that distro's logo from Papirus, which the dotfiles already

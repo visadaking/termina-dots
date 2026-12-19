@@ -31,6 +31,9 @@ layoutsJson=[{"name":"Halves","padding":6,"zones":[{"height":100,"width":50,"x":
 rememberWindowGeometries=true
 trackLayoutPerDesktop=true
 
+[TabBox]
+LayoutName=org.kde.windowsmodern.alttab
+
 [Tiling][08b68364-dae2-4416-bc59-5ff607903d97][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
