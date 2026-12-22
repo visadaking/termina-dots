@@ -1,7 +1,7 @@
 [Desktop Entry]
 Categories=Network;InstantMessaging;Chat;
 Comment=Alternative Discord client with Vencord built-in
-Exec=flatpak run dev.vencord.Vesktop %U
+Exec=flatpak run dev.vencord.Vesktop --ozone-platform-hint=auto --enable-blink-features=MiddleClickAutoscroll %U
 GenericName=Internet Messenger
 Icon=vesktop
 Keywords=discord;vencord;electron;chat;

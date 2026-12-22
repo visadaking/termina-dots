@@ -749,7 +749,7 @@ install_path "$SCRIPT_DIR/config/vesktop/settings/settings.json" "$vesktop_confi
 install_path "$SCRIPT_DIR/config/applications/vesktop.desktop" "$vesktop_desktop"
 if ! have vesktop && flatpak_in_use dev.vencord.Vesktop; then
   materialize_file "$vesktop_desktop"
-  sed -i 's|^Exec=.*|Exec=flatpak run dev.vencord.Vesktop %U|' "$vesktop_desktop"
+  sed -i 's|^Exec=.*|Exec=flatpak run dev.vencord.Vesktop --ozone-platform-hint=auto --enable-blink-features=MiddleClickAutoscroll %U|' "$vesktop_desktop"
   say "  vesktop desktop entry: using Flatpak dev.vencord.Vesktop"
 fi
 

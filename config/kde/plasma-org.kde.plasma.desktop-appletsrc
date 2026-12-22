@@ -39,7 +39,7 @@ plugin=org.kde.plasma.kicker
 
 [Containments][2][Applets][38][Configuration]
 popupHeight=395
-popupWidth=366
+popupWidth=677
 
 [Containments][2][Applets][38][Configuration][ConfigDialog]
 DialogHeight=630
@@ -48,12 +48,14 @@ DialogWidth=810
 [Containments][2][Applets][38][Configuration][General]
 applicationsDisplay=0
 compactMode=true
+customButtonImage=bazzite-logo
 favoritesPortedToKAstats=true
 highlightNewlyInstalledApps=false
 limitDepth=true
 showRecentApps=false
 showRecentDocs=false
 systemFavorites=suspend\\,hibernate\\,reboot\\,shutdown
+useCustomButtonImage=true
 
 [Containments][2][Applets][39]
 immutability=1
@@ -161,7 +163,7 @@ DialogWidth=1210
 [Containments][2][Applets][7][General]
 disabledStatusNotifiers=spotify-client
 extraItems=org.kde.plasma.notifications,org.kde.plasma.clipboard,org.kde.plasma.cameraindicator,org.kde.plasma.devicenotifier,org.kde.plasma.networkmanagement,org.kde.plasma.battery,org.kde.plasma.keyboardindicator,org.kde.plasma.volume,org.kde.plasma.keyboardlayout,org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.printmanager
-hiddenItems=qBittorrent,vesktop_status_icon_1,org.kde.plasma.keyboardlayout,KeePassXC,org.kde.kdeconnect,musicpresence,TelegramDesktop,org.kde.plasma.bluetooth,xdg-desktop-portal-kde,gpu-screen-recorder-ui,plasmashell_microphone,QuasselIRC,@sable/electron_status_icon_1
+hiddenItems=qBittorrent,vesktop_status_icon_1,org.kde.plasma.keyboardlayout,KeePassXC,org.kde.kdeconnect,musicpresence,TelegramDesktop,org.kde.plasma.bluetooth,xdg-desktop-portal-kde,gpu-screen-recorder-ui,plasmashell_microphone,QuasselIRC,@sable/electron_status_icon_1,Bitwarden_status_icon_1
 knownItems=org.kde.plasma.notifications,org.kde.plasma.clipboard,org.kde.plasma.mediacontroller,org.kde.plasma.cameraindicator,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.plasma.networkmanagement,org.kde.kscreen,org.kde.plasma.keyboardlayout,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.weather,org.kde.plasma.keyboardindicator,org.kde.plasma.volume,org.kde.plasma.dwellclicker,org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.vault,org.kde.plasma.printmanager
 
 [Containments][2][General]
@@ -183,10 +185,10 @@ DialogHeight=811
 DialogWidth=1356
 
 [Containments][42][General]
-changedPositions={"desktop:/Brave":["1920x1080","0","0"],"desktop:/Heroic Games ":["1920x1080","1","1"],"desktop:/OBS Studio":["1920x1080","2","0"],"desktop:/com.spotify.Client.desktop":["1920x1080","4","0"],"desktop:/games":["1920x1080","8","0"],"desktop:/org.telegram.desktop.desktop":["1920x1080","3","1"],"desktop:/steam.desktop":["1920x1080","1","0"]}
+changedPositions={"desktop:/Brave":["1920x1080","0","0"],"desktop:/OBS Studio":["1920x1080","2","0"],"desktop:/games":["1920x1080","8","0"],"desktop:/steam.desktop":["1920x1080","1","0"]}
 iconSize=1
 lastResolution=1920x1080
-positions={"1920x1080":["10","20","desktop:/org.qbittorrent.qBittorrent.desktop","3","0","desktop:/OBS Studio","2","0","desktop:/Heroic Games ","1","1","desktop:/dev.vencord.Vesktop.desktop","0","1","desktop:/com.spotify.Client.desktop","4","0","desktop:/org.telegram.desktop.desktop","3","1","desktop:/programs","7","0","desktop:/games","8","0","desktop:/Brave","0","0","desktop:/trash","9","0","desktop:/steam.desktop","1","0","desktop:/audacity.desktop","2","1"]}
+positions={"1920x1080":["10","20","desktop:/trash","9","0","desktop:/Heroic Games ","1","1","desktop:/dev.vencord.Vesktop.desktop","0","1","desktop:/org.telegram.desktop.desktop","3","1","desktop:/games","8","0","desktop:/OBS Studio","2","0","desktop:/programs","7","0","desktop:/com.spotify.Client.desktop","4","0","desktop:/Brave","0","0","desktop:/steam.desktop","1","0","desktop:/org.qbittorrent.qBittorrent.desktop","3","0","desktop:/audacity.desktop","2","1"]}
 sortMode=-1
 
 [Containments][42][Wallpaper][org.kde.image][General]
@@ -194,10 +196,10 @@ Image=file:///var/home/visa/Pictures/Wallpapers/huntsman-dmitry-petuhov.jpg
 SlidePaths=/usr/share/wallpapers/
 
 [Containments][42][Wallpaper][org.kde.slideshow][General]
-Image=file:///var/home/visa/termina-dots/wallpapers/wallhaven-mlz8wm.jpg
+Image=file:///var/home/visa/termina-dots/wallpapers/huntsman-dmitry-petuhov.jpg
 SlidePaths=/var/home/visa/Pictures/Wallpapers/
-UncheckedSlides=/var/home/visa/termina-dots/wallpapers/ergo-proxy-ne782l-2500x1406.jpg
+UncheckedSlides=/var/home/visa/termina-dots/wallpapers/ergo-proxy-ne782l-2500x1406.jpg,/var/home/visa/termina-dots/wallpapers/black-clover-fanart-yami-rain-by-sosuke-3556x2000.jpg,/var/home/visa/termina-dots/wallpapers/alita-battle-angel-4k.jpg
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/com.spotify.Client.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS Studio,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/steam.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/programs,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/dev.vencord.Vesktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games ,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.qbittorrent.qBittorrent.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/audacity.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/trash,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.telegram.desktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Brave,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f
+screenMapping=desktop:/steam.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.telegram.desktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/com.spotify.Client.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS Studio,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games ,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Brave,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/trash,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/audacity.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.qbittorrent.qBittorrent.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/dev.vencord.Vesktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/programs,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f
