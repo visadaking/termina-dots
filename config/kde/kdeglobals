@@ -177,31 +177,31 @@ Shortcut=Meta+Y
 Shortcut=Meta+H
 
 [Shortcuts][org.kde.kwi.tabs][tab_1]
-Shortcut=Ctrl+Alt+1
+Shortcut=Alt+1
 
 [Shortcuts][org.kde.kwi.tabs][tab_2]
-Shortcut=Ctrl+Alt+2
+Shortcut=Alt+2
 
 [Shortcuts][org.kde.kwi.tabs][tab_3]
-Shortcut=Ctrl+Alt+3
+Shortcut=Alt+3
 
 [Shortcuts][org.kde.kwi.tabs][tab_4]
-Shortcut=Ctrl+Alt+4
+Shortcut=Alt+4
 
 [Shortcuts][org.kde.kwi.tabs][tab_5]
-Shortcut=Ctrl+Alt+5
+Shortcut=Alt+5
 
 [Shortcuts][org.kde.kwi.tabs][tab_6]
-Shortcut=Ctrl+Alt+6
+Shortcut=Alt+6
 
 [Shortcuts][org.kde.kwi.tabs][tab_7]
-Shortcut=Ctrl+Alt+7
+Shortcut=Alt+7
 
 [Shortcuts][org.kde.kwi.tabs][tab_8]
-Shortcut=Ctrl+Alt+8
+Shortcut=Alt+8
 
 [Shortcuts][org.kde.kwi.tabs][tab_9]
-Shortcut=Ctrl+Alt+9
+Shortcut=Alt+9
 
 [Sounds]
 Theme=modern-minimal-ui-sounds
