@@ -2,6 +2,10 @@
 
 my dotfiles, otherwise idk what else to say go read.
 
+## keybinds
+
+Terminal and Plasma shortcuts are listed in [keybinds.md](keybinds.md).
+
 ## install
 
 ```bash
