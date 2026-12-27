@@ -171,7 +171,7 @@ View Style=DetailTree
 OpenMainMenu=
 
 [Shortcuts][org.kde.kwi.tabs][close_tab]
-Shortcut=Alt+Shift+W
+Shortcut=Meta+Y
 
 [Shortcuts][org.kde.kwi.tabs][new_tab]
 Shortcut=Meta+H
