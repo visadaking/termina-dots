@@ -79,6 +79,17 @@ install_dir_contents() {
   done
 }
 
+# Like install_path, but always copies: used for Flatpak app settings that the
+# sandboxed app must keep writable (symlinking into the read-only home fails).
+install_copy() {
+  local src="$1" dst="$2"
+  [ -e "$src" ] || { warn "missing source: $src"; return 0; }
+  mkdir -p -- "$(dirname -- "$dst")"
+  backup_if_needed "$dst"
+  cp -a -- "$src" "$dst"
+  say "  installed: $dst"
+}
+
 # fastfetch uses the official Bazzite D-pad ASCII logo, resampled from the
 # system 37x19 grid to 44x19 columns so it stays square with Maple Mono NF's
 # 0.6em x 1.32em cell aspect. Color slots 1-6 map to the terminal palette.
@@ -597,6 +608,16 @@ install_path "$SCRIPT_DIR/config/kde/kcminputrc" "$HOME/.config/kcminputrc"
 install_path "$SCRIPT_DIR/config/kde/kscreenlockerrc" "$HOME/.config/kscreenlockerrc"
 install_path "$SCRIPT_DIR/config/kde/kwinrc" "$HOME/.config/kwinrc"
 install_path "$SCRIPT_DIR/config/kde/plasma-org.kde.plasma.desktop-appletsrc" "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+
+# Kwi terminal (Flatpak): Termina palette, Zsh preset and terminal settings.
+if flatpak_in_use org.kde.kwi; then
+  kwi_config_dir="$HOME/.var/app/org.kde.kwi/config"
+  kwi_data_dir="$HOME/.var/app/org.kde.kwi/data/kwi"
+  install_copy "$SCRIPT_DIR/config/kwi/kwiterminalrc" "$kwi_config_dir/kwiterminalrc"
+  install_copy "$SCRIPT_DIR/config/kwi/color-schemes/termina.colorscheme" "$kwi_data_dir/color-schemes/user/termina.colorscheme"
+  install_copy "$SCRIPT_DIR/config/kwi/presets/zsh.preset" "$kwi_data_dir/presets/zsh.preset"
+fi
+
 install_path "$SCRIPT_DIR/config/kwin/tabbox/org.kde.windowsmodern.alttab" "$HOME/.local/share/kwin/tabbox/org.kde.windowsmodern.alttab"
 
 # The panel layout points the launcher button at the NixOS snowflake. On other

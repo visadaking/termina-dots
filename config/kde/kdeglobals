@@ -134,10 +134,10 @@ ForegroundVisited=187,154,247
 
 [General]
 AccentColor=92,185,174
-BrowserApplication=brave-browser.desktop
+BrowserApplication=helium.desktop
 ColorSchemeHash=97ba4887cd3070d78853118bc47e48631f53bd9e
-TerminalApplication=kitty
-TerminalService=kitty.desktop
+TerminalApplication=/var/lib/flatpak/exports/bin/org.kde.kwi
+TerminalService=org.kde.kwi.desktop
 
 [Icons]
 Theme=Papirus-Dark
@@ -169,6 +169,39 @@ View Style=DetailTree
 
 [Shortcuts]
 OpenMainMenu=
+
+[Shortcuts][org.kde.kwi.tabs][close_tab]
+Shortcut=Alt+Shift+W
+
+[Shortcuts][org.kde.kwi.tabs][new_tab]
+Shortcut=Meta+H
+
+[Shortcuts][org.kde.kwi.tabs][tab_1]
+Shortcut=Alt+Shift+1
+
+[Shortcuts][org.kde.kwi.tabs][tab_2]
+Shortcut=Alt+Shift+2
+
+[Shortcuts][org.kde.kwi.tabs][tab_3]
+Shortcut=Alt+Shift+3
+
+[Shortcuts][org.kde.kwi.tabs][tab_4]
+Shortcut=Alt+Shift+4
+
+[Shortcuts][org.kde.kwi.tabs][tab_5]
+Shortcut=Alt+Shift+5
+
+[Shortcuts][org.kde.kwi.tabs][tab_6]
+Shortcut=Alt+Shift+6
+
+[Shortcuts][org.kde.kwi.tabs][tab_7]
+Shortcut=Alt+Shift+7
+
+[Shortcuts][org.kde.kwi.tabs][tab_8]
+Shortcut=Alt+Shift+8
+
+[Shortcuts][org.kde.kwi.tabs][tab_9]
+Shortcut=Alt+Shift+9
 
 [Sounds]
 Theme=modern-minimal-ui-sounds

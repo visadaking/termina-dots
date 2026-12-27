@@ -1,9 +1,7 @@
 [Desktops]
 Id_1=3d93a4d7-5018-4d9e-aa90-b8dc15376ef3
 Id_2=845532fd-e0dc-4c1d-b6d9-85ea1242e0d3
-Id_3=7f90e2ce-18ec-4c9e-84a2-75b2afc63fbf
-Name_3=undefined
-Number=3
+Number=2
 Rows=2
 
 [EdgeBarrier]
@@ -45,6 +43,10 @@ LayoutName=org.kde.windowsmodern.alttab
 [TabBoxAlternative]
 LayoutName=org.kde.windowsmodern.alttab
 
+[Tiling][01b2d3db-6f8d-4068-b3d3-544a6a765705][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][08b68364-dae2-4416-bc59-5ff607903d97][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -65,7 +67,15 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][13d06d9b-ee25-4364-bbab-3be8afda4f56][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][13de53fa-438b-4d1f-a1c0-52cabc9a2ad1][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][177161d3-cff7-42c2-bdfe-7f807fc3a903][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -97,6 +107,10 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][3b3bcf5a-79e3-4c7a-94e8-d556e707e34a][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][3d45450f-5dda-46e7-a617-f4ea83334bb7][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -118,6 +132,10 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][3d93a4d7-5018-4d9e-aa90-b8dc15376ef3][f9df4c0a-cd73-43c0-929a-e02adf919df0]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][4132177c-28ed-477e-98bf-6019b7cbfef5][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -161,6 +179,14 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][5e00eb71-0cce-4225-8795-53c4aba65770][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][64f556c4-866c-4cb5-aa10-aef6aa5c9d73][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][6e4da0a6-800e-4dae-a06a-fb3e6cb476aa][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -169,7 +195,15 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][7f472fbe-f0dd-4135-b0e5-9810e3f6b378][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][7f90e2ce-18ec-4c9e-84a2-75b2afc63fbf][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][833f61fc-f32a-449c-8c60-fa00ae6507f3][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -190,6 +224,10 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][848659b0-22ff-4a82-84b0-ef37a0678aeb][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][91398801-8d6e-412f-932e-00b55417e99f][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -217,11 +255,19 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][bf42f6b1-c7be-4b36-8373-ce271047d4c4][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][c8e7c98e-ddfa-4d63-a901-1521f80a0d86][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][cab04801-849a-4789-a2d5-920aef185bbf][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][ce51c518-be39-43ac-bd47-5ed25046ae38][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -233,7 +279,23 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][e77746d3-cc32-4ce8-b04c-7a184b69d920][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][e80f12d7-cb29-4ba6-973c-200a4b4036f8][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][e9fe4bf2-9a10-47fa-a059-970fc307bd87][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][ed7d73fc-e2a6-4451-bd9a-f33a3d754ab5][]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][ed7d73fc-e2a6-4451-bd9a-f33a3d754ab5][d8206c0c-dbe7-43c6-9761-6fd7dfced262]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -255,6 +317,7 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 
 [Wayland]
 EnablePrimarySelection=false
+InputMethod[$e]=
 VirtualKeyboardMode=0
 
 [Windows]
@@ -266,6 +329,7 @@ WindowSnapZone=5
 
 [Xwayland]
 Scale=1
+XwaylandEisNoPromptApps=xdotool
 
 [org.kde.kdecoration2]
 ButtonsOnLeft=M

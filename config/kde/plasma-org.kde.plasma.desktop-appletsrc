@@ -4,6 +4,32 @@ RightButton;NoModifier=org.kde.contextmenu
 [ActionPlugins][1]
 RightButton;NoModifier=org.kde.contextmenu
 
+[Containments][1]
+ItemGeometries-1920x1080=
+ItemGeometriesHorizontal=
+activityId=e64f5ec7-02c1-4b64-9616-b03da7a57b2f
+formfactor=0
+immutability=1
+lastScreen=0
+location=0
+plugin=org.kde.plasma.folder
+wallpaperplugin=org.kde.image
+
+[Containments][1][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
+
+[Containments][1][General]
+changedPositions={"desktop:/Brave":["1920x1080","1","0"],"desktop:/Trash.desktop":["1920x1080","0","0"],"desktop:/games":["1920x1080","11","0"],"desktop:/programs":["1920x1080","10","0"],"desktop:/trash":["1920x1080","9","0"]}
+iconSize=1
+lastResolution=1920x1080
+positions={"1920x1080":["12","20","desktop:/dev.vencord.Vesktop.desktop","0","12","desktop:/Heroic Games ","0","6","desktop:/org.qbittorrent.qBittorrent.desktop","0","8","desktop:/steam.desktop","0","10","desktop:/com.spotify.Client.desktop","0","9","desktop:/games","11","0","desktop:/Trash.desktop","0","0","desktop:/audacity.desktop","0","4","desktop:/Brave","1","0","desktop:/trash","9","0","desktop:/OBS Studio","0","7","desktop:/programs","10","0","desktop:/org.telegram.desktop.desktop","0","11"]}
+sortMode=-1
+
+[Containments][1][Wallpaper][org.kde.image][General]
+Image=file:///var/home/visa/Pictures/Wallpapers/scott-pilgrim-ramona-2.png
+SlidePaths=/usr/share/wallpapers/
+
 [Containments][2]
 activityId=
 formfactor=2
@@ -22,8 +48,11 @@ popupHeight=451
 popupWidth=560
 
 [Containments][2][Applets][20][Configuration][Appearance]
+autoFontAndSize=false
+fontFamily=Noto Sans
+fontSize=12
+fontStyleName=Regular
 fontWeight=400
-showDate=false
 
 [Containments][2][Applets][20][Configuration][ConfigDialog]
 DialogHeight=630
@@ -57,18 +86,6 @@ showRecentDocs=false
 systemFavorites=suspend\\,hibernate\\,reboot\\,shutdown
 useCustomButtonImage=true
 
-[Containments][2][Applets][39]
-immutability=1
-plugin=com.local.btearbuds
-
-[Containments][2][Applets][39][Configuration]
-popupHeight=188
-popupWidth=396
-
-[Containments][2][Applets][39][Configuration][ConfigDialog]
-DialogHeight=882
-DialogWidth=1344
-
 [Containments][2][Applets][40]
 immutability=1
 plugin=org.kde.plasma.minimizeall
@@ -76,6 +93,18 @@ plugin=org.kde.plasma.minimizeall
 [Containments][2][Applets][40][Configuration][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
+
+[Containments][2][Applets][45]
+immutability=1
+plugin=com.local.btearbuds
+
+[Containments][2][Applets][45][Configuration]
+popupHeight=188
+popupWidth=396
+
+[Containments][2][Applets][48]
+immutability=1
+plugin=org.kde.plasma.marginsseparator
 
 [Containments][2][Applets][5]
 immutability=1
@@ -88,7 +117,7 @@ DialogWidth=810
 [Containments][2][Applets][5][Configuration][General]
 indicateAudioStreams=false
 interactiveMute=false
-launchers=applications:brave-browser.desktop,applications:dev.vencord.Vesktop.desktop,preferred://filemanager
+launchers=applications:brave-browser.desktop,applications:dev.vencord.Vesktop.desktop,applications:org.kde.dolphin.desktop
 
 [Containments][2][Applets][6]
 immutability=1
@@ -107,38 +136,57 @@ wallpaperplugin=org.kde.image
 
 [Containments][2][Applets][7][Applets][10]
 immutability=1
+plugin=org.kde.kscreen
+
+[Containments][2][Applets][7][Applets][11]
+immutability=1
 plugin=org.kde.plasma.cameraindicator
 
 [Containments][2][Applets][7][Applets][12]
 immutability=1
-plugin=org.kde.plasma.devicenotifier
+plugin=org.kde.plasma.clipboard
 
 [Containments][2][Applets][7][Applets][13]
 immutability=1
-plugin=org.kde.plasma.networkmanagement
+plugin=org.kde.plasma.devicenotifier
+
+[Containments][2][Applets][7][Applets][14]
+immutability=1
+plugin=org.kde.plasma.dwellclicker
 
 [Containments][2][Applets][7][Applets][15]
 immutability=1
-plugin=org.kde.plasma.keyboardlayout
+plugin=org.kde.plasma.keyboardindicator
 
 [Containments][2][Applets][7][Applets][16]
 immutability=1
-plugin=org.kde.plasma.printmanager
+plugin=org.kde.plasma.keyboardlayout
 
 [Containments][2][Applets][7][Applets][18]
 immutability=1
-plugin=org.kde.plasma.keyboardindicator
+plugin=org.kde.plasma.networkmanagement
 
 [Containments][2][Applets][7][Applets][19]
 immutability=1
-plugin=org.kde.plasma.volume
+plugin=org.kde.plasma.notifications
 
 [Containments][2][Applets][7][Applets][19][Configuration][General]
 migrated=true
 
+[Containments][2][Applets][7][Applets][20]
+immutability=1
+plugin=org.kde.plasma.printmanager
+
+[Containments][2][Applets][7][Applets][21]
+immutability=1
+plugin=org.kde.plasma.volume
+
+[Containments][2][Applets][7][Applets][21][Configuration][General]
+migrated=true
+
 [Containments][2][Applets][7][Applets][22]
 immutability=1
-plugin=org.kde.kdeconnect
+plugin=org.kde.plasma.weather
 
 [Containments][2][Applets][7][Applets][24]
 immutability=1
@@ -146,60 +194,45 @@ plugin=org.kde.plasma.bluetooth
 
 [Containments][2][Applets][7][Applets][25]
 immutability=1
+plugin=org.kde.plasma.bluetooth
+
+[Containments][2][Applets][7][Applets][26]
+immutability=1
 plugin=org.kde.plasma.battery
+
+[Containments][2][Applets][7][Applets][27]
+immutability=1
+plugin=org.kde.plasma.brightness
+
+[Containments][2][Applets][7][Applets][28]
+immutability=1
+plugin=org.kde.plasma.mediacontroller
+
+[Containments][2][Applets][7][Applets][46]
+immutability=1
+plugin=org.kde.plasma.vault
+
+[Containments][2][Applets][7][Applets][47]
+immutability=1
+plugin=org.kde.plasma.manage-inputmethod
 
 [Containments][2][Applets][7][Applets][8]
 immutability=1
-plugin=org.kde.plasma.notifications
-
-[Containments][2][Applets][7][Applets][9]
-immutability=1
-plugin=org.kde.plasma.clipboard
+plugin=org.kde.kdeconnect
 
 [Containments][2][Applets][7][ConfigDialog]
 DialogHeight=705
 DialogWidth=1210
 
 [Containments][2][Applets][7][General]
-disabledStatusNotifiers=spotify-client
-extraItems=org.kde.plasma.notifications,org.kde.plasma.clipboard,org.kde.plasma.cameraindicator,org.kde.plasma.devicenotifier,org.kde.plasma.networkmanagement,org.kde.plasma.battery,org.kde.plasma.keyboardindicator,org.kde.plasma.volume,org.kde.plasma.keyboardlayout,org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.printmanager
-hiddenItems=qBittorrent,vesktop_status_icon_1,org.kde.plasma.keyboardlayout,KeePassXC,org.kde.kdeconnect,musicpresence,TelegramDesktop,org.kde.plasma.bluetooth,xdg-desktop-portal-kde,gpu-screen-recorder-ui,plasmashell_microphone,QuasselIRC,@sable/electron_status_icon_1,Bitwarden_status_icon_1
+extraItems=org.kde.plasma.notifications,org.kde.plasma.clipboard,org.kde.plasma.cameraindicator,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.plasma.networkmanagement,org.kde.plasma.battery,org.kde.plasma.keyboardindicator,org.kde.plasma.volume,org.kde.plasma.keyboardlayout,org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.vault,org.kde.plasma.printmanager
+hiddenItems=qBittorrent,vesktop_status_icon_1,org.kde.plasma.keyboardlayout,KeePassXC,org.kde.kdeconnect,TelegramDesktop,org.kde.plasma.bluetooth,xdg-desktop-portal-kde,gpu-screen-recorder-ui,plasmashell_microphone,QuasselIRC,@sable/electron_status_icon_1,Easy Effects
 knownItems=org.kde.plasma.notifications,org.kde.plasma.clipboard,org.kde.plasma.mediacontroller,org.kde.plasma.cameraindicator,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.plasma.networkmanagement,org.kde.kscreen,org.kde.plasma.keyboardlayout,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.weather,org.kde.plasma.keyboardindicator,org.kde.plasma.volume,org.kde.plasma.dwellclicker,org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.vault,org.kde.plasma.printmanager
+scaleIconsToFit=true
 
 [Containments][2][General]
-AppletOrder=38;5;6;39;7;20;40;36
-
-[Containments][42]
-ItemGeometries-1920x1080=
-ItemGeometriesHorizontal=
-activityId=e64f5ec7-02c1-4b64-9616-b03da7a57b2f
-formfactor=0
-immutability=1
-lastScreen=0
-location=0
-plugin=org.kde.plasma.folder
-wallpaperplugin=org.kde.slideshow
-
-[Containments][42][ConfigDialog]
-DialogHeight=811
-DialogWidth=1356
-
-[Containments][42][General]
-changedPositions={"desktop:/Brave":["1920x1080","0","0"],"desktop:/OBS Studio":["1920x1080","2","0"],"desktop:/games":["1920x1080","8","0"],"desktop:/steam.desktop":["1920x1080","1","0"]}
-iconSize=1
-lastResolution=1920x1080
-positions={"1920x1080":["10","20","desktop:/trash","9","0","desktop:/Heroic Games ","1","1","desktop:/dev.vencord.Vesktop.desktop","0","1","desktop:/org.telegram.desktop.desktop","3","1","desktop:/games","8","0","desktop:/OBS Studio","2","0","desktop:/programs","7","0","desktop:/com.spotify.Client.desktop","4","0","desktop:/Brave","0","0","desktop:/steam.desktop","1","0","desktop:/org.qbittorrent.qBittorrent.desktop","3","0","desktop:/audacity.desktop","2","1"]}
-sortMode=-1
-
-[Containments][42][Wallpaper][org.kde.image][General]
-Image=file:///var/home/visa/Pictures/Wallpapers/huntsman-dmitry-petuhov.jpg
-SlidePaths=/usr/share/wallpapers/
-
-[Containments][42][Wallpaper][org.kde.slideshow][General]
-Image=file:///var/home/visa/termina-dots/wallpapers/huntsman-dmitry-petuhov.jpg
-SlidePaths=/var/home/visa/Pictures/Wallpapers/
-UncheckedSlides=/var/home/visa/termina-dots/wallpapers/ergo-proxy-ne782l-2500x1406.jpg,/var/home/visa/termina-dots/wallpapers/black-clover-fanart-yami-rain-by-sosuke-3556x2000.jpg,/var/home/visa/termina-dots/wallpapers/alita-battle-angel-4k.jpg
+AppletOrder=38;5;6;45;7;36;20;48;40
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/steam.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.telegram.desktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/com.spotify.Client.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS Studio,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games ,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Brave,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/trash,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/audacity.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.qbittorrent.qBittorrent.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/dev.vencord.Vesktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/programs,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f
+screenMapping=desktop:/OBS,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games ,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Brave,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/com.spotify.Client.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Trash.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/steam.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/programs,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/dev.vencord.Vesktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/OBS Studio,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/trash,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/Heroic Games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/audacity.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/games,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.qbittorrent.qBittorrent.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f,desktop:/org.telegram.desktop.desktop,0,e64f5ec7-02c1-4b64-9616-b03da7a57b2f

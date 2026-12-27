@@ -1,7 +1,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-$directory\
+ $directory\
 [](fg:#769ff0 bg:#394260)\
 $git_branch\
 $git_status\
@@ -12,7 +12,7 @@ $rust\
 $golang\
 $php\
 [ ](fg:#212736)\
-\n$character"""
+\n $character"""
 
 [directory]
 style = "fg:#e3e5e5 bg:#769ff0"

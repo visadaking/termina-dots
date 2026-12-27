@@ -1,0 +1,35 @@
+# Termina x Ghostty
+
+# Colors — ported from kitty/themes/termina.conf
+theme = termina
+
+# Font
+font-family = Maple Mono NF
+font-size = 11.5
+
+# Layout (kitty: window_padding_width 7)
+window-padding-x = 7
+window-padding-y = 7
+window-decoration = true
+
+# Selection (kitty: copy_on_select clipboard)
+copy-on-select = clipboard
+
+# Cursor trail animation (kitty's cursor_trail replacement).
+# Active: comet-style trail, closest to kitty's cursor_trail.
+custom-shader = shaders/cursor_tail.glsl
+
+# Other trails from the same pack (uncomment one and replace the line above):
+# custom-shader = shaders/cursor_warp.glsl     # Neovide-style warp
+# custom-shader = shaders/cursor_sweep.glsl    # shrinking sweep
+
+# Extra pulse effects on cursor shape changes (e.g. vim mode switches).
+# They can be stacked on top of a trail:
+# custom-shader = shaders/ripple_cursor.glsl
+# custom-shader = shaders/sonic_boom_cursor.glsl
+# custom-shader = shaders/ripple_rectangle_cursor.glsl
+# custom-shader = shaders/rectangle_boom_cursor.glsl
+
+# "always" keeps effects animating even when unfocused (needed for clean
+# pulse effects). Use "true" to animate only the focused terminal.
+custom-shader-animation = always

@@ -3,12 +3,10 @@
     "type": "file",
     "source": "~/.config/fastfetch/logo.txt",
     "color": {
-      "1": "94",
-      "2": "47",
-      "3": "95",
-      "4": "0",
-      "5": "8",
-      "6": "55"
+      "1": "blue",
+      "2": "blue",
+      "3": "magenta",
+      "4": "default"
     },
     "padding": {
       "top": 1,
@@ -105,16 +103,9 @@
     },
     {
       "type": "command",
-      "key": "├ 󰔚 Uptime",
+      "key": "└ 󰔚 Uptime",
       "keyColor": "blue",
       "text": "s=$(cut -d. -f1 /proc/uptime); d=$((s/86400)); h=$(((s%86400)/3600)); if [ \"$d\" -ge 1 ]; then if [ \"$d\" -eq 1 ]; then echo \"1 day\"; else echo \"$d days\"; fi; else if [ \"$h\" -eq 1 ]; then echo \"1 hour\"; else echo \"$h hours\"; fi; fi"
-    },
-    {
-      "type": "disk",
-      "key": "└ 󰃭 OS Age",
-      "keyColor": "blue",
-      "folders": "/var/home",
-      "format": "{days} days"
     }
   ]
 }

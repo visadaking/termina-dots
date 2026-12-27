@@ -1,0 +1,23 @@
+[Appearance]
+AutoHideTabBar=true
+BackgroundBlur=false
+BackgroundOpacity=1
+BoldTextStyle=BoldFont
+ColorScheme=user:termina.colorscheme
+FontFamily=Maple Mono NF
+FontPointSize=11.5
+ShowPaneHeaders=false
+ShowScrollBar=false
+ShowTabStatusIcons=false
+TabBarPosition=Top
+UseSystemFont=false
+
+[Behavior]
+ConfirmCloseRunning=true
+ConfirmMultilinePaste=true
+CopyOnSelect=true
+OpenNewInstancesInTabs=true
+RequireCtrlForLinks=true
+
+[Presets]
+DefaultPreset=file:///var/home/visa/.var/app/org.kde.kwi/data/kwi/presets/zsh.preset

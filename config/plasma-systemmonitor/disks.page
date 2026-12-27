@@ -4,6 +4,9 @@ chartFace=org.kde.ksysguard.horizontalbars
 
 [Face-330000000000001][SensorColors]
 disk/0f2b98a9-d936-49f5-9a98-d6075d8921bb/usedPercent=141,75,77
+disk/791487e0-4661-4800-bb69-53ce23c7c817/usedPercent=139,75,141
+disk/ab72c9c7-c8cd-494c-8efd-8ef2ce881bda/usedPercent=75,141,139
+disk/dd6ea2f8-fb0d-49d8-a966-cb31fdaa6dcc/usedPercent=141,139,75
 disk/e599e845-a396-4bbe-a7ab-a505d8fc0ea0/usedPercent=75,141,139
 
 [Face-330000000000001][Sensors]

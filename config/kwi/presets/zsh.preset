@@ -1,0 +1,10 @@
+[General]
+Format=KwiLaunchPreset
+Version=1
+Name=Zsh
+
+[Launch]
+Command=/usr/bin/zsh
+DirectoryMode=Current
+Directory=
+Environment=
