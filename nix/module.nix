@@ -122,6 +122,16 @@ in
       default = false;
       description = "Install Brave managed policy reference file.";
     };
+    helium.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Install Helium policy and profile flags reference files.";
+    };
+    ladybird.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Install Ladybird settings reference file.";
+    };
     librewolf.enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
@@ -159,6 +169,13 @@ in
       })
       (lib.mkIf cfg.brave.enable {
         "brave/policies/termina.json".source = src + "/config/brave/policies/termina.json";
+      })
+      (lib.mkIf cfg.helium.enable {
+        "helium/policies/termina.json".source = src + "/config/helium/policies/termina.json";
+        "helium/flags.json".source = src + "/config/helium/flags.json";
+      })
+      (lib.mkIf cfg.ladybird.enable {
+        "ladybird/Settings.json".source = src + "/config/ladybird/Settings.json";
       })
       (lib.mkIf cfg.librewolf.enable {
         "librewolf/user.js".source = src + "/config/librewolf/user.js";

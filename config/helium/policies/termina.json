@@ -1,0 +1,22 @@
+{
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "BackgroundModeEnabled": false,
+  "DefaultSearchProviderEnabled": true,
+  "DefaultSearchProviderName": "Startpage",
+  "DefaultSearchProviderSearchURL": "https://www.startpage.com/sp/search?query={searchTerms}",
+  "DefaultSearchProviderSuggestURL": "https://www.startpage.com/osuggestions?q={searchTerms}",
+  "FeedbackSurveysEnabled": false,
+  "HighEfficiencyModeEnabled": true,
+  "HttpsOnlyMode": "force_enabled",
+  "MemorySaverModeSavings": 1,
+  "MetricsReportingEnabled": false,
+  "PasswordManagerEnabled": false,
+  "PromotionsEnabled": false,
+  "PromptForDownloadLocation": false,
+  "RestoreOnStartup": 1,
+  "SearchSuggestEnabled": false,
+  "SpellcheckEnabled": true,
+  "TranslateEnabled": false,
+  "UrlKeyedAnonymizedDataCollectionEnabled": false
+}

@@ -795,6 +795,54 @@ if flatpak_in_use com.brave.Browser; then
   migrate_dir_to_flatpak "$HOME/.pki" "$HOME/.var/app/com.brave.Browser/.pki" "Brave NSS certificates"
 fi
 
+# Helium policies (system-wide, Chromium policy path).
+install_system_file "$SCRIPT_DIR/config/helium/policies/termina.json" "/etc/chromium/policies/managed/termina.json"
+# Helium per-profile flags (Local State). Merge instead of replacing the file;
+# it contains profile state that is not shipped in the dotfiles.
+helium_local_state="$HOME/.config/net.imput.helium/Local State"
+if [ -f "$helium_local_state" ]; then
+  if pgrep -x helium >/dev/null 2>&1; then
+    warn "Helium is running; skipping profile flags (close Helium and re-run to apply)"
+  elif have python3; then
+    ts="$(date +%Y%m%d-%H%M%S)"
+    cp -a -- "$helium_local_state" "${helium_local_state}.bak.${ts}"
+    say "  backed up: $helium_local_state -> ${helium_local_state}.bak.${ts}"
+    python3 - "$helium_local_state" "$SCRIPT_DIR/config/helium/flags.json" <<'PY'
+import json
+import os
+import sys
+
+target, flags_path = sys.argv[1], sys.argv[2]
+with open(target) as f:
+    state = json.load(f)
+with open(flags_path) as f:
+    wanted = json.load(f)["browser"]["enabled_labs_experiments"]
+browser = state.setdefault("browser", {})
+current = browser.get("enabled_labs_experiments", [])
+names = {token.split("@", 1)[0] for token in wanted}
+current = [token for token in current if token.split("@", 1)[0] not in names]
+current.extend(wanted)
+browser["enabled_labs_experiments"] = current
+tmp = target + ".termina-tmp"
+with open(tmp, "w") as f:
+    json.dump(state, f, separators=(",", ":"))
+os.replace(tmp, target)
+PY
+    say "  installed: $helium_local_state flags"
+  else
+    warn "python3 not found; skipping Helium profile flags"
+  fi
+else
+  warn "Helium profile not found; launch Helium once, then re-run to apply flags"
+fi
+
+# Ladybird sanitized settings template (profile data is not included).
+if pgrep -x ladybird-hub >/dev/null 2>&1 || pgrep -x ladybird >/dev/null 2>&1; then
+  warn "Ladybird is running; skipping Settings.json (close Ladybird and re-run to apply)"
+else
+  install_copy "$SCRIPT_DIR/config/ladybird/Settings.json" "$HOME/.config/Ladybird/Profiles/default/Settings.json"
+fi
+
 # LibreWolf
 install_system_file "$SCRIPT_DIR/config/librewolf/policies.json" "/etc/librewolf/policies/policies.json"
 

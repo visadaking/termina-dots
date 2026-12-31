@@ -1,0 +1,135 @@
+{
+  "firstRunComplete": true,
+  "newTabPageURL": "about:newtab",
+  "restorePreviousSession": true,
+  "window": {
+    "maximized": true
+  },
+  "languages": [
+    "en-US",
+    "he-IL",
+    "he",
+    "en"
+  ],
+  "translationPrefersHigherQuality": false,
+  "appearance": {
+    "showAllTabsButton": false,
+    "showSidebarButton": false,
+    "showHomeButton": false,
+    "showMenuBar": false,
+    "alwaysShowScrollbars": false,
+    "showBookmarksBar": "onNewTabPage",
+    "interfaceTheme": "dark",
+    "websiteColorScheme": "dark",
+    "colorTheme": "lavender"
+  },
+  "content": {
+    "defaultZoomLevelFactor": 1.0,
+    "zoomPerHost": {},
+    "enableForceDark": false,
+    "forceDarkPerHost": {}
+  },
+  "tabs": {
+    "horizontalTabSize": "small",
+    "verticalTabsEnabled": true,
+    "verticalTabsExpanded": false,
+    "verticalTabsExpandOnHover": true,
+    "verticalTabsPosition": "left",
+    "everythingInSidebar": false,
+    "discardHiddenTabsAfterMinutes": 30,
+    "tabProcesses": "perOrigin",
+    "keepSpareWebContentProcess": false,
+    "verticalTabsExpandedWidth": 221
+  },
+  "browsingBehavior": {
+    "enableAutoscroll": true,
+    "enablePrimaryPaste": true
+  },
+  "searchEngine": {
+    "engine": "Startpage",
+    "suggestions": false
+  },
+  "autoplay": {
+    "policy": "block-audio",
+    "siteFilters": []
+  },
+  "camera": {
+    "policy": "block"
+  },
+  "geolocation": {
+    "policy": "ask"
+  },
+  "microphone": {
+    "policy": "ask"
+  },
+  "notifications": {
+    "policy": "ask"
+  },
+  "globalPrivacyControl": true,
+  "crashReportSending": "never",
+  "backgroundNetworking": {
+    "enabled": true,
+    "features": {
+      "contentBlockerSubscriptionUpdates": true,
+      "updateChecks": true
+    }
+  },
+  "contentBlockers": {
+    "enabled": true,
+    "disabledSites": [],
+    "builtInLists": {
+      "easyList": true,
+      "easyPrivacy": true,
+      "easyListCookie": true,
+      "fanboyAnnoyances": false,
+      "fanboySocial": false,
+      "adblockWarningRemoval": true,
+      "abpindo": false,
+      "abpvn": false,
+      "bulgarianList": false,
+      "nordicFilters": false,
+      "easyListChina": false,
+      "easyListCzechAndSlovak": false,
+      "easyListDutch": false,
+      "easyListGermany": false,
+      "easyListHebrew": true,
+      "easyListItaly": false,
+      "easyListLithuania": false,
+      "easyListPolish": false,
+      "easyListPortuguese": false,
+      "easyListSpanish": false,
+      "indianList": false,
+      "koreanList": false,
+      "latvianList": false,
+      "listeAR": false,
+      "listeFR": false,
+      "roList": false,
+      "ruAdList": false
+    },
+    "customSubscriptions": [],
+    "localLists": [],
+    "customFilters": "! YouTube ad blocking (Ladybird built-in blocker; network + cosmetic only, no scriptlets)\n! Network ad/tracking endpoints\n||youtube.com/pagead/\n||youtube.com/api/stats/ads\n||youtube.com/youtubei/v1/player/ad_break\n||youtube.com/get_midroll_\n||youtube.com/get_midroll_info?\n||youtube.com/ptracking?\n||youtube.com/api/stats/atr\n||youtube.com/api/stats/qoe?\n||youtube.com/youtubei/v1/log_event?\n! Cosmetic: feed/search/watch ad slots and promos\nyoutube.com##ytd-display-ad-renderer\nyoutube.com##ytd-promoted-sparkles-web-renderer\nyoutube.com##ytd-promoted-video-renderer\nyoutube.com##ytd-in-feed-ad-layout-renderer\nyoutube.com##ytd-ad-slot-renderer\nyoutube.com##ytd-banner-promo-renderer\nyoutube.com##ytd-statement-banner-renderer\nyoutube.com##ytd-brand-video-shelf-renderer\nyoutube.com##ytd-brand-video-singleton-renderer\nyoutube.com##ytd-companion-slot-renderer\nyoutube.com##ytd-action-companion-ad-renderer\nyoutube.com##ytd-merch-shelf-renderer\nyoutube.com##ytd-player-legacy-desktop-watch-ads-renderer\nyoutube.com##ytd-rich-section-renderer:has(ytd-statement-banner-renderer)\nyoutube.com##ytd-watch-flexy ytd-ad-slot-renderer\nyoutube.com###masthead-ad\nyoutube.com##.ytp-featured-product\nyoutube.com##.ytp-suggested-action\nyoutube.com##.ytp-timely-shelf-overlay\nyoutube.com##yt-overlay-product-sticker\nyoutube.com##.ytp-ad-overlay-container\nyoutube.com##.ytp-ad-overlay-slot\nyoutube.com##.ytp-ad-image-overlay\nyoutube.com##.ytp-ad-text-overlay\n! Mobile YouTube\nm.youtube.com##ytm-companion-slot[data-content-type] > ytm-companion-ad-renderer\nm.youtube.com##ytm-promoted-sparkles-web-renderer\nm.youtube.com##ytm-companion-ad-renderer\nm.youtube.com##ad-slot-renderer"
+  },
+  "dnsSettings": {
+    "mode": "system",
+    "exceptions": []
+  },
+  "configVariables": {
+    "debug.process.show_web_content_process_id": false,
+    "debug.ui.show_advanced_debug_menu": false,
+    "debug.ui.show_tab_performance_monitor": false,
+    "ui.toolbar.show_feedback_button": false,
+    "ui.window.use_client_side_decorations": true,
+    "ui.tabs.vertical_tabs_hover_expand_delay_ms": 100,
+    "ui.tabs.vertical_tabs_hover_expand_animation_duration_ms": 100,
+    "network.http_cache.maximum_size_mb": 5120,
+    "downloads.maximum_connections_per_download": 4,
+    "downloads.split_without_validators": false,
+    "downloads.restart_stalled_connections": true,
+    "debug.compositor.disable_high_dynamic_range_surfaces": false,
+    "extensions.allow_unsigned": false,
+    "security.certificates.offer_to_trust_self_signed": false,
+    "security.certificates.offer_to_trust_invalid": false,
+    "updates.check_interval_minutes": 60
+  }
+}
