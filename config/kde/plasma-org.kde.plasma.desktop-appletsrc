@@ -117,7 +117,7 @@ DialogWidth=810
 [Containments][2][Applets][5][Configuration][General]
 indicateAudioStreams=false
 interactiveMute=false
-launchers=applications:brave-browser.desktop,applications:dev.vencord.Vesktop.desktop,applications:org.kde.dolphin.desktop
+launchers=applications:org.ladybird.Ladybird.desktop,applications:dev.vencord.Vesktop.desktop,applications:org.kde.dolphin.desktop
 
 [Containments][2][Applets][6]
 immutability=1
