@@ -134,10 +134,10 @@ ForegroundVisited=187,154,247
 
 [General]
 AccentColor=92,185,174
-BrowserApplication=helium.desktop
+BrowserApplication=org.ladybird.Ladybird.desktop
 ColorSchemeHash=97ba4887cd3070d78853118bc47e48631f53bd9e
-TerminalApplication=/var/lib/flatpak/exports/bin/org.kde.kwi
-TerminalService=org.kde.kwi.desktop
+TerminalApplication=/usr/bin/ghostty
+TerminalService=com.mitchellh.ghostty.desktop
 
 [Icons]
 Theme=Papirus-Dark
@@ -160,7 +160,7 @@ Show Inline Previews=true
 Show Preview=false
 Show Speedbar=true
 Show hidden files=false
-Sort by=Name
+Sort by=Date
 Sort directories first=true
 Sort hidden files last=false
 Sort reversed=false
@@ -169,39 +169,6 @@ View Style=DetailTree
 
 [Shortcuts]
 OpenMainMenu=
-
-[Shortcuts][org.kde.kwi.tabs][close_tab]
-Shortcut=Meta+Y
-
-[Shortcuts][org.kde.kwi.tabs][new_tab]
-Shortcut=Meta+H
-
-[Shortcuts][org.kde.kwi.tabs][tab_1]
-Shortcut=Ctrl+1
-
-[Shortcuts][org.kde.kwi.tabs][tab_2]
-Shortcut=Ctrl+2
-
-[Shortcuts][org.kde.kwi.tabs][tab_3]
-Shortcut=Ctrl+3
-
-[Shortcuts][org.kde.kwi.tabs][tab_4]
-Shortcut=Ctrl+4
-
-[Shortcuts][org.kde.kwi.tabs][tab_5]
-Shortcut=Ctrl+5
-
-[Shortcuts][org.kde.kwi.tabs][tab_6]
-Shortcut=Ctrl+6
-
-[Shortcuts][org.kde.kwi.tabs][tab_7]
-Shortcut=Ctrl+7
-
-[Shortcuts][org.kde.kwi.tabs][tab_8]
-Shortcut=Ctrl+8
-
-[Shortcuts][org.kde.kwi.tabs][tab_9]
-Shortcut=Ctrl+9
 
 [Sounds]
 Theme=modern-minimal-ui-sounds
